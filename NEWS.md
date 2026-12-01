@@ -1,3 +1,10 @@
+billboarder 0.5.3 (dev)
+==================
+
+* Update of the billboard.js library to 4.1.5 (see https://github.com/naver/billboard.js/releases).
+
+
+
 billboarder 0.5.2
 ==================
 

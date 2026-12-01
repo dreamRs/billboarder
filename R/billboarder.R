@@ -138,7 +138,7 @@ billboard_dependencies <- function() {
   }
   htmlDependency(
     name = "billboard",
-    version = "4.1.0",
+    version = "4.1.5",
     src = c(file = "htmlwidgets/lib"),
     package = "billboarder",
     script = "billboard/billboard.pkgd.min.js",
