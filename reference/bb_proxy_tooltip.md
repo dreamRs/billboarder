@@ -28,7 +28,9 @@ bb_proxy_tooltip(proxy, what = c("show", "hide"), x = NULL, index = NULL, ...)
 
 - ...:
 
-  Additional arguments passed to method.
+  Additional arguments passed to method, for example, with an ungrouped
+  tooltip (`bb_tooltip(grouped = FALSE)`), the data point to use:
+  `data = list(x = 30, id = "serie1", value = 2)`.
 
 ## Value
 

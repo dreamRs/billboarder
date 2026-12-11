@@ -36,14 +36,18 @@ HTMLWidgets.widget({
       }
     }
 
+    // Scope CSS to the widget: prefix every selector of every rule,
+    // including rules concatenated in one string and comma-separated selectors.
     function prefixCssWithWidgetId(css, widgetId) {
-      if (Array.isArray(css)) {
-        return css.map(function(rule) {
-          return "#" + widgetId + " " + rule;
-        }).join("\n");
-      }
-
-      return "#" + widgetId + " " + css;
+      const rules = Array.isArray(css) ? css : [css];
+      return rules.map(function(rule) {
+        return String(rule).replace(/([^{}]+)\{([^{}]*)\}/g, function(match, selectors, declarations) {
+          const prefixed = selectors.split(",").map(function(selector) {
+            return "#" + widgetId + " " + selector.trim();
+          }).join(", ");
+          return prefixed + " {" + declarations + "}";
+        });
+      }).join("\n");
     }
 
     function cloneEventPayload(payload) {
@@ -358,7 +362,7 @@ if (HTMLWidgets.shinyMode) {
 
   Shiny.addCustomMessageHandler("update-billboard-categories", function(message) {
     withChart(message, function(chart, data) {
-      chart.categories(Array.isArray(data) ? data[0] : data);
+      chart.categories(data);
     });
   });
 
