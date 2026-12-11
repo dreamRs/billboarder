@@ -2,7 +2,8 @@
 
 #' Callbacks for billboard charts
 #'
-#' @param bb A \code{billboard} \code{htmlwidget} object.
+#' @param bb A \code{billboard} \code{htmlwidget} object
+#'  (callbacks can't be set with a proxy).
 #' @param onafterinit Set a callback to execute after the chart is initialized.
 #' @param onbeforeinit Set a callback to execute before the chart is initialized.
 #' @param oninit Set a callback to execute when the chart is initialized.
@@ -28,8 +29,11 @@ bb_callbacks <- function(bb, onafterinit = NULL, onbeforeinit = NULL,
                          oninit = NULL, onout = NULL, onover= NULL, 
                          onrendered = NULL, onresize = NULL, onresized = NULL) {
   
-  if(!any(class(bb) %in% c("billboarder", "billboarder_Proxy"))){
-    stop("bb must be a billboarder or a billboarderProxy object")
+  if (inherits(bb, "billboarder_Proxy")) {
+    stop("bb_callbacks() can't be used with a proxy: callbacks are set when the chart is created, use it in renderBillboarder().", call. = FALSE)
+  }
+  if (!inherits(bb, "billboarder")) {
+    stop("bb must be a billboarder object", call. = FALSE)
   }
   
   callbacks <- dropNulls(list(

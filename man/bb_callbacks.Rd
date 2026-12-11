@@ -17,7 +17,8 @@ bb_callbacks(
 )
 }
 \arguments{
-\item{bb}{A \code{billboard} \code{htmlwidget} object.}
+\item{bb}{A \code{billboard} \code{htmlwidget} object
+(callbacks can't be set with a proxy).}
 
 \item{onafterinit}{Set a callback to execute after the chart is initialized.}
 

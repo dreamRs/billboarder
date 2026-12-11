@@ -17,5 +17,12 @@ test_that("bb_callbacks works", {
     bb = list(), 
     onafterinit = "function() {}"
   ))
+
+  # not possible with a proxy, error instead of silently doing nothing
+  session <- as.environment(list(ns = identity, sendCustomMessage = function(type, message) NULL))
+  expect_error(
+    bb_callbacks(bb = billboarderProxy("mybb", session = session), onrendered = "function() {}"),
+    "proxy"
+  )
   
 })
