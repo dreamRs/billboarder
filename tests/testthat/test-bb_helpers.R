@@ -231,6 +231,20 @@ test_that("bb_histogram works", {
   
   expect_is(bb, "billboarder")
   expect_identical(bb$x$bb_opts$data$type, "area-step")
+
+  # with proxy, x refers to the variable in json, whatever the name of the input variable
+  session <- as.environment(list(
+    ns = identity,
+    sendCustomMessage = function(type, message) {
+      session$lastCustomMessage <- list(type = type, message = message)
+    }
+  ))
+  dat2 <- data.frame(price = rnorm(100))
+  billboarderProxy("mybb", session = session) %>%
+    bb_histogram(data = dat2, x = "price")
+  expect_identical(session$lastCustomMessage$type, "update-billboard-load")
+  expect_identical(session$lastCustomMessage$message$data$x, "x")
+  expect_named(session$lastCustomMessage$message$data$json, c("x", "y"))
 })
 
 

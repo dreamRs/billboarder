@@ -1329,7 +1329,8 @@ bb_histogram <- function(bb, data, mapping = NULL, stacked = FALSE, fill = FALSE
     
     bb <- bb_proxy_axis_labels(proxy = bb, x = x, y = "count")
     
-    bb <- bb_load(proxy = bb, json = json, x = x, unload = bb$unload)
+    # x values are always in variable 'x' in json data
+    bb <- bb_load(proxy = bb, json = json, x = "x", unload = bb$unload)
     
   } else {
     
