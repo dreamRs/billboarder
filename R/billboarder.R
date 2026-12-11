@@ -96,7 +96,7 @@ billboarder <- function(bb_opts = list(), data = NULL, width = NULL, height = NU
     height = height,
     package = "billboarder",
     elementId = elementId,
-    dependencies = billboard_dependencies(),
+    dependencies = widget_dependencies(),
     sizingPolicy = sizingPolicy(
       defaultWidth = "100%",
       defaultHeight = "100%",
@@ -151,5 +151,40 @@ billboard_dependencies <- function() {
     stylesheet = c(theme, "billboarder.css"),
     all_files = FALSE,
     head = palette
+  )
+}
+
+# all dependencies of billboarder() and bauge() widgets (d3-format is declared in YAML files)
+widget_dependencies <- function() {
+  dropNulls(list(
+    billboard_dependencies(),
+    d3_locale_dependency()
+  ))
+}
+
+# Set locale used by d3.format(), see set_d3_locale(). It must be set before
+# JavaScript functions are evaluated (e.g. JS("d3.format(',')")), so it's a
+# script in <head>, after d3-format (declared in YAML, so loaded first).
+d3_locale_dependency <- function() {
+  locale <- getOption(x = "billboard.d3.locale", default = NULL)
+  if (is.null(locale))
+    return(NULL)
+  file <- system.file(
+    "htmlwidgets/lib/d3-format/locale", paste0(locale, ".json"),
+    package = "billboarder"
+  )
+  if (!nzchar(file))
+    stop("d3 locale '", locale, "' not found, see d3_locales() for available locales.", call. = FALSE)
+  definition <- paste(readLines(file, warn = FALSE, encoding = "UTF-8"), collapse = "")
+  htmlDependency(
+    name = "billboarder-d3-locale",
+    version = "3.1.3",
+    src = c(file = "htmlwidgets/lib/d3-format"),
+    package = "billboarder",
+    all_files = FALSE,
+    head = sprintf(
+      "<script>if (typeof d3 !== 'undefined' && d3.formatDefaultLocale) d3.formatDefaultLocale(%s);</script>",
+      definition
+    )
   )
 }

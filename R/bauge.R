@@ -121,7 +121,7 @@ bauge <- function(value,
     height = height,
     package = "billboarder",
     elementId = elementId,
-    dependencies = billboard_dependencies(),
+    dependencies = widget_dependencies(),
     sizingPolicy = sizingPolicy(
       defaultWidth = "100%",
       defaultHeight = "100%",
