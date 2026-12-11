@@ -871,7 +871,8 @@ bb_linechart <- function(bb, data, mapping = NULL, type = "line",
   
   if ("billboarder_Proxy" %in% class(bb)) {
     
-    bb <- bb_load(proxy = bb, json = data_opt$json, unload = bb$unload)
+    # types are sent too, otherwise new series use the default type ("line")
+    bb <- do.call(bb_load, c(list(proxy = bb, unload = bb$unload), data_opt))
     
   } else {
     
@@ -1436,7 +1437,9 @@ bb_lollipop <- function(bb, data, mapping = NULL, rotated = FALSE, point_color =
   
   if ("billboarder_Proxy" %in% class(bb)) {
     
-    bb <- bb_load(proxy = bb, json = data_opt$json, unload = bb$unload)
+    # types, colors and classes are sent too, otherwise a new y variable
+    # is drawn as a bar instead of points
+    bb <- do.call(bb_load, c(list(proxy = bb, unload = bb$unload), data_opt))
     
   } else {
     

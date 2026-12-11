@@ -362,3 +362,28 @@ test_that("bb_barchart works with proxy", {
     bb_barchart(data = dat[1, ])
   expect_identical(session$lastCustomMessage$message$data$categories, list("Male"))
 })
+
+
+test_that("bb_linechart and bb_lollipop send types with proxy", {
+
+  session <- as.environment(list(
+    ns = identity,
+    sendCustomMessage = function(type, message) {
+      session$lastCustomMessage <- list(type = type, message = message)
+    }
+  ))
+
+  billboarderProxy("mybb", session = session) %>%
+    bb_linechart(data = data.frame(x = 1:3, A = c(1, 2, 3)), type = "spline")
+  msg <- session$lastCustomMessage$message$data
+  expect_identical(session$lastCustomMessage$type, "update-billboard-load")
+  expect_identical(msg$types, list(A = "spline"))
+  expect_identical(msg$x, "x")
+
+  billboarderProxy("mybb", session = session) %>%
+    bb_lollipop(data = data.frame(cat = c("a", "b"), value = c(1, 2)), point_color = "red")
+  msg <- session$lastCustomMessage$message$data
+  expect_identical(msg$types, list(lollipop = "bar", value = "line"))
+  expect_identical(msg$colors$value, "red")
+  expect_identical(msg$x, "cat")
+})
