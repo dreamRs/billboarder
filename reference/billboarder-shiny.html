@@ -105,6 +105,21 @@ default value will suffice</p></dd>
 
 </dl></div>
     <div class="section level2">
+    <h2 id="shiny-inputs">Shiny inputs<a class="anchor" aria-label="anchor" href="#shiny-inputs"></a></h2>
+
+
+<p>The following inputs are available in the server, where <code>&lt;outputId&gt;</code>
+is the id of the chart:</p><ul><li><p><code>input$&lt;outputId&gt;_click</code>: data point clicked, with <code>x</code>, <code>value</code>,
+  <code>id</code>, <code>index</code> and <code>category</code> (for category axis). Triggered at each click,
+  even on the same point.</p></li>
+<li><p><code>input$&lt;outputId&gt;_over</code>: data point hovered, same structure as above.</p></li>
+<li><p><code>input$&lt;outputId&gt;_selected</code>: last data point selected
+  (with <code>bb_data(selection = list(enabled = TRUE))</code>).</p></li>
+<li><p><code>input$&lt;outputId&gt;_unselected</code>: last data point unselected.</p></li>
+<li><p><code>input$&lt;outputId&gt;_zoom</code>: domain of the x-axis after zoom
+  (with <code>bb_zoom(enabled = TRUE)</code>).</p></li>
+</ul></div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="proxy_example.html">proxy_example</a></code></p></div>
     </div>

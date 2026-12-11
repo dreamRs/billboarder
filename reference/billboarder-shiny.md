@@ -57,6 +57,25 @@ billboarderProxy(
   the Shiny session object to which the chart belongs; usually the
   default value will suffice
 
+## Shiny inputs
+
+The following inputs are available in the server, where `<outputId>` is
+the id of the chart:
+
+- `input$<outputId>_click`: data point clicked, with `x`, `value`, `id`,
+  `index` and `category` (for category axis). Triggered at each click,
+  even on the same point.
+
+- `input$<outputId>_over`: data point hovered, same structure as above.
+
+- `input$<outputId>_selected`: last data point selected (with
+  `bb_data(selection = list(enabled = TRUE))`).
+
+- `input$<outputId>_unselected`: last data point unselected.
+
+- `input$<outputId>_zoom`: domain of the x-axis after zoom (with
+  `bb_zoom(enabled = TRUE)`).
+
 ## See also
 
 [`proxy_example`](https://dreamrs.github.io/billboarder/reference/proxy_example.md)

@@ -74,12 +74,16 @@ HTMLWidgets.widget({
       return cloned;
     }
 
-    function shinySetInput(name, value) {
+    // Send value as is to Shiny (e.g. input$<id>_click$category in R).
+    // priority "event": input is invalidated even if value hasn't changed
+    // (e.g. clicking twice on the same point).
+    function shinySetInput(name, value, priority) {
       if (HTMLWidgets.shinyMode && typeof Shiny !== "undefined") {
-        Shiny.onInputChange(name, {
-          value: value,
-          nonce: Date.now()
-        });
+        if (priority) {
+          Shiny.setInputValue(name, value, { priority: priority });
+        } else {
+          Shiny.setInputValue(name, value);
+        }
       }
     }
 
@@ -88,7 +92,7 @@ HTMLWidgets.widget({
 
       if (typeof opts.data.onclick === "undefined") {
         opts.data.onclick = function(d) {
-          shinySetInput(el.id + "_click", addCategoryToDatum(this, d));
+          shinySetInput(el.id + "_click", addCategoryToDatum(this, d), "event");
         };
       }
 
