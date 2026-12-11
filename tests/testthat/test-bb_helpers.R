@@ -329,3 +329,29 @@ test_that("bb_categories works with proxy", {
     '["Paris"]'
   )
 })
+
+
+test_that("bb_barchart works with proxy", {
+
+  session <- as.environment(list(
+    ns = identity,
+    sendCustomMessage = function(type, message) {
+      session$lastCustomMessage <- list(type = type, message = message)
+    }
+  ))
+
+  dat <- data.frame(sex = factor(c("Male", "Female")), Freq = c(1731, 470))
+  billboarderProxy("mybb", session = session) %>%
+    bb_unload() %>%
+    bb_barchart(data = dat)
+  # data and categories are sent in the same message
+  expect_identical(session$lastCustomMessage$type, "update-billboard-load")
+  msg <- session$lastCustomMessage$message$data
+  expect_true(msg$unload)
+  expect_identical(msg$categories, list("Male", "Female"))
+
+  # only one row
+  billboarderProxy("mybb", session = session) %>%
+    bb_barchart(data = dat[1, ])
+  expect_identical(session$lastCustomMessage$message$data$categories, list("Male"))
+})

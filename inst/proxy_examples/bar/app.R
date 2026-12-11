@@ -52,7 +52,11 @@ server <- function(input, output, session) {
   
   observeEvent(input$var1, {
     
-    dat <- aggregate(as.formula(paste("Freq", input$var1, sep = "~")), data = Titanic, FUN = sum)
+    dat <- aggregate(
+      as.formula(paste("Freq", input$var1, sep = "~")),
+      data = Titanic,
+      FUN = sum
+    )
     billboarderProxy(shinyId = "barres") %>% 
       bb_unload() %>%
       bb_barchart(data = dat)

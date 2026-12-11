@@ -58,14 +58,20 @@ server <- function(input, output, session) {
   
   output$bb_xaxis <- renderBillboarder({
     formul_ <- paste0("Freq ~ ", isolate(input$update_x), " + Survived")
-    dat <- aggregate(formula = as.formula(formul_), data = Titanic, FUN = sum)
+    dat <- aggregate(as.formula(formul_), data = Titanic, FUN = sum)
     billboarder(data = dat) %>% 
-      bb_barchart(mapping = bbaes_string(x = isolate(input$update_x), y = "Freq", group = "Survived"))
+      bb_barchart(
+        mapping = bbaes_string(
+          x = isolate(input$update_x), 
+          y = "Freq", 
+          group = "Survived"
+        )
+      )
   })
   
   observeEvent(input$update_x, {
     formul_ <- paste0("Freq ~ ", input$update_x, " + Survived")
-    dat <- aggregate(formula = as.formula(formul_), data = Titanic, FUN = sum)
+    dat <- aggregate(as.formula(formul_), data = Titanic, FUN = sum)
     billboarderProxy(shinyId = "bb_xaxis", data = dat) %>% 
       bb_unload() %>% 
       bb_aes_string(x = input$update_x, y = "Freq", group = "Survived") %>% 
@@ -76,14 +82,20 @@ server <- function(input, output, session) {
   
   output$bb_group <- renderBillboarder({
     formul_ <- paste0("Freq ~ ", isolate(input$update_group), " + Survived")
-    dat <- aggregate(formula = as.formula(formul_), data = Titanic, FUN = sum)
+    dat <- aggregate(as.formula(formul_), data = Titanic, FUN = sum)
     billboarder(data = dat) %>% 
-      bb_barchart(mapping = bbaes_string(x = "Survived", y = "Freq", group = isolate(input$update_group)))
+      bb_barchart(
+        mapping = bbaes_string(
+          x = "Survived", 
+          y = "Freq",
+          group = isolate(input$update_group)
+        )
+      )
   })
   
   observeEvent(input$update_group, {
     formul_ <- paste0("Freq ~ ", input$update_group, " + Survived")
-    dat <- aggregate(formula = as.formula(formul_), data = Titanic, FUN = sum)
+    dat <- aggregate(as.formula(formul_), data = Titanic, FUN = sum)
     billboarderProxy(shinyId = "bb_group", data = dat) %>% 
       bb_unload() %>%
       bb_aes_string(x = "Survived", y = "Freq", group = input$update_group) %>% 

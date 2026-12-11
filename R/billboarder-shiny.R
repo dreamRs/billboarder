@@ -18,6 +18,21 @@
 #' @param session the Shiny session object to which the chart belongs; usually the
 #'   default value will suffice
 #'
+#' @section Shiny inputs:
+#' The following inputs are available in the server, where \code{<outputId>}
+#' is the id of the chart:
+#' \itemize{
+#'  \item \code{input$<outputId>_click}: data point clicked, with \code{x}, \code{value},
+#'   \code{id}, \code{index} and \code{category} (for category axis). Triggered at each click,
+#'   even on the same point.
+#'  \item \code{input$<outputId>_over}: data point hovered, same structure as above.
+#'  \item \code{input$<outputId>_selected}: last data point selected
+#'   (with \code{bb_data(selection = list(enabled = TRUE))}).
+#'  \item \code{input$<outputId>_unselected}: last data point unselected.
+#'  \item \code{input$<outputId>_zoom}: domain of the x-axis after zoom
+#'   (with \code{bb_zoom(enabled = TRUE)}).
+#' }
+#'
 #' @name billboarder-shiny
 #' 
 #' @seealso \code{\link{proxy_example}}

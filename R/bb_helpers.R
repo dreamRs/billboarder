@@ -153,14 +153,17 @@ bb_barchart <- function(bb, data, mapping = NULL, stacked = FALSE, rotated = FAL
       colp <- NULL
     }
     
-    bb <- bb_load(proxy = bb,
-                  json = json,
-                  groups = stacked,
-                  x = getOption("billboarder-x", default = "bb-x"),
-                  unload = bb$unload,
-                  colors = colp)
-    
-    bb <- bb_categories(bb = bb, categories = json[[1]])
+    # categories are updated in the same call than data: calling chart.categories()
+    # just after chart.load() with unload prevent bars to be drawn
+    bb <- bb_load(
+      proxy = bb,
+      json = json,
+      groups = stacked,
+      x = getOption("billboarder-x", default = "bb-x"),
+      unload = bb$unload,
+      colors = colp,
+      categories = as.list(as.character(unlist(json[[1]])))
+    )
     
   } else {
     
