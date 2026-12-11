@@ -9,7 +9,9 @@ bb_proxy_xs(proxy, xs)
 \arguments{
 \item{proxy}{A \code{billboardProxy} \code{htmlwidget} object.}
 
-\item{xs}{Named list of vector(s) used for x values.}
+\item{xs}{Named list of vector(s) used for x values, names are
+the ids of the data series to update, e.g.
+\code{list(serie1 = c(1, 2, 3), serie2 = c(2, 4, 6))}.}
 }
 \value{
 A \code{billboardProxy} \code{htmlwidget} object.

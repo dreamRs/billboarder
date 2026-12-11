@@ -293,12 +293,21 @@ bb_proxy_axis_labels <- function(proxy, x = NULL, y = NULL) {
 #' Update x values with proxy
 #'
 #' @param proxy A \code{billboardProxy} \code{htmlwidget} object.
-#' @param xs Named list of vector(s) used for x values.
+#' @param xs Named list of vector(s) used for x values, names are
+#'  the ids of the data series to update, e.g.
+#'  \code{list(serie1 = c(1, 2, 3), serie2 = c(2, 4, 6))}.
 #'
 #' @return A \code{billboardProxy} \code{htmlwidget} object.
 #' @export
 bb_proxy_xs <- function(proxy, xs) {
-  .bb_proxy(proxy, "xs", dropNulls(xs))
+  if (!inherits(proxy, "billboarder_Proxy"))
+    stop("This function must be used with a billboarderProxy object", call. = FALSE)
+  xs <- dropNulls(as.list(xs))
+  if (length(xs) < 1 || is.null(names(xs)) || any(!nzchar(names(xs))))
+    stop("'xs' must be a named list of vector(s), names being the ids of the data series to update.", call. = FALSE)
+  # as.list() on each vector: serialized as JSON arrays, even with length 1
+  xs <- lapply(xs, as.list)
+  .bb_proxy2(proxy, "xs", xs)
 }
 
 

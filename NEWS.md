@@ -2,6 +2,7 @@ billboarder 0.5.3 (dev)
 ==================
 
 * Update of the billboard.js library to 4.1.5 (see https://github.com/naver/billboard.js/releases).
+* Fix `bb_proxy_xs()`: x values were sent wrapped in an unnamed list, so the chart was never updated. `xs` must now be a named list (or named vector), an error is raised otherwise.
 
 
 

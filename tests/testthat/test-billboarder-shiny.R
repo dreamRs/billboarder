@@ -163,10 +163,31 @@ test_that("bb_proxy_xs works", {
   ))
   
   proxy <- billboarderProxy("mybb", session = session) %>% 
-    bb_proxy_xs(xs = letters)
+    bb_proxy_xs(xs = list(a = c(1, 2, 3), b = 4))
   
   expect_is(proxy, "billboarder_Proxy")
   expect_identical(session$lastCustomMessage$type, "update-billboard-xs")
+  # data must be the named list itself (a JSON object), not wrapped in an unnamed list
+  expect_identical(
+    session$lastCustomMessage$message$data,
+    list(a = list(1, 2, 3), b = list(4))
+  )
+  # length-1 vectors are serialized as arrays
+  expect_identical(
+    as.character(jsonlite::toJSON(session$lastCustomMessage$message$data, auto_unbox = TRUE)),
+    '{"a":[1,2,3],"b":[4]}'
+  )
+
+  # named vector is accepted
+  billboarderProxy("mybb", session = session) %>%
+    bb_proxy_xs(xs = c(a = 1))
+  expect_identical(session$lastCustomMessage$message$data, list(a = list(1)))
+
+  # unnamed xs is an error
+  expect_error(
+    billboarderProxy("mybb", session = session) %>% bb_proxy_xs(xs = letters),
+    "named list"
+  )
 })
 
 
