@@ -44,6 +44,7 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.3" id="billboarder-053-dev">billboarder 0.5.3 (dev)<a class="anchor" aria-label="anchor" href="#billboarder-053-dev"></a></h2>
 <ul><li>Update of the billboard.js library to 4.1.5 (see <a href="https://github.com/naver/billboard.js/releases" class="external-link uri">https://github.com/naver/billboard.js/releases</a>).</li>
+<li>Fix <code><a href="../reference/bb_proxy_xs.html">bb_proxy_xs()</a></code>: x values were sent wrapped in an unnamed list, so the chart was never updated. <code>xs</code> must now be a named list (or named vector), an error is raised otherwise.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.2" id="billboarder-052">billboarder 0.5.2<a class="anchor" aria-label="anchor" href="#billboarder-052"></a></h2><p class="text-muted">CRAN release: 2026-09-23</p>
