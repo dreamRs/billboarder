@@ -101,7 +101,19 @@ test_that("bb_scatterplot works", {
   
   expect_is(bb, "billboarder")
   expect_identical(bb$x$bb_opts$data$type, "bubble")
-  
+
+  # bubble without group, y variable not named "y"
+  bb <- billboarder() %>%
+    bb_scatterplot(data = iris, x = "Sepal.Length", y = "Sepal.Width", z = "Petal.Length")
+  json <- bb$x$bb_opts$data$json
+  expect_named(json, c("Sepal.Length", "Sepal.Width"))
+  expect_identical(json$Sepal.Width[[1]], list(y = 3.5, z = 1.4))
+
+  bb <- billboarder() %>%
+    bb_scatterplot(data = iris, mapping = bbaes(Sepal.Length, Sepal.Width, size = Petal.Length))
+  json <- bb$x$bb_opts$data$json
+  expect_named(json, c("Sepal.Length", "Sepal.Width"))
+  expect_identical(json$Sepal.Width[[1]], list(y = 3.5, z = 1.4))
 })
 
 

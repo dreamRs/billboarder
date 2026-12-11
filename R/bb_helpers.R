@@ -364,9 +364,9 @@ bb_scatterplot <- function(bb, data, mapping = NULL, ..., point_opacity = NULL) 
     xs <- stats::setNames(list(x), y)
     json <- data[c(x, y)]
     if (!is.null(z)) {
-      json$y <- mapply(
+      json[[y]] <- mapply(
         FUN = function(y, z) list(y = y, z = z),
-        y = json$y, z = data[[z]],
+        y = json[[y]], z = data[[z]],
         SIMPLIFY = FALSE
       )
     }
