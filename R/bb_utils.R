@@ -78,8 +78,18 @@ bb_data <- function(bb, ...) {
     } else {
       
       data <- args$data %||% bb$x$data
+      args$data <- NULL
       
-      .bb_opt(bb, "data", json = bbmapping(data = data, mapping = bb$x$mapping), x = "x", ...)
+      mapping <- bb$x$mapping
+      # x values are in the variable named after the x aesthetic
+      if (is.null(args$x) && !is.null(mapping$x))
+        args$x <- as_label(mapping$x)
+
+      bb <- do.call(
+        what = .bb_opt,
+        args = c(list(bb = bb, name = "data", json = bbmapping(data = data, mapping = mapping)), args)
+      )
+      bb
       
     }
     
@@ -87,13 +97,14 @@ bb_data <- function(bb, ...) {
     
     if (!is.null(args$data)) {
       data <- args$data
+      args$data <- NULL
       if (nrow(data) == 1) {
         json <- lapply(X = as.list(data), FUN = list)
       } else {
         json <- as.list(data)
       }
       
-      .bb_proxy(bb, "data", json = json, ...)
+      do.call(what = .bb_proxy, args = c(list(proxy = bb, name = "data", json = json), args))
     } else {
       .bb_proxy(bb, "data", ...)
     }
