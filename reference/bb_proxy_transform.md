@@ -1,6 +1,9 @@
 # Update chart type with proxy
 
-Update chart type with proxy
+Deprecated: this function has no effect since version 0.3.0
+(billboard.js doesn't provide this feature). To change the type of
+series, load the data again with `types`, e.g.
+`bb_load(proxy, data = data, types = list(serie1 = "spline"))`.
 
 ## Usage
 
@@ -25,4 +28,4 @@ bb_proxy_transform(proxy, type, targetIds = NULL)
 
 ## Value
 
-A `billboardProxy` `htmlwidget` object.
+The `billboardProxy` `htmlwidget` object, unchanged.

@@ -22,7 +22,8 @@ bb_callbacks(
 
 - bb:
 
-  A `billboard` `htmlwidget` object.
+  A `billboard` `htmlwidget` object (callbacks can't be set with a
+  proxy).
 
 - onafterinit:
 
