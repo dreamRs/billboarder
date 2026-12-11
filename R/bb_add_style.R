@@ -33,7 +33,6 @@ bb_add_style <- function(bb, region = NULL, x_grid = NULL, y_grid = NULL, ..., .
   
   if (!is.null(region)) {
     region <- paste0(".bb-region.", names(region), "{", unlist(region, use.names = FALSE), "}")
-    region <- paste(region, collapse = "")
   }
   if (!is.null(x_grid)) {
     x_grid_tmp <- lapply(
@@ -43,7 +42,7 @@ bb_add_style <- function(bb, region = NULL, x_grid = NULL, y_grid = NULL, ..., .
       }
     )
     x_grid_tmp <- paste0(".bb-xgrid-line.", names(x_grid_tmp), " ", unlist(x_grid_tmp, use.names = FALSE))
-    x_grid <- paste(x_grid_tmp, collapse = " ")
+    x_grid <- x_grid_tmp
   }
   if (!is.null(y_grid)) {
     y_grid_tmp <- lapply(
@@ -53,7 +52,7 @@ bb_add_style <- function(bb, region = NULL, x_grid = NULL, y_grid = NULL, ..., .
       }
     )
     y_grid_tmp <- paste0(".bb-ygrid-line.", names(y_grid_tmp), " ", unlist(y_grid_tmp, use.names = FALSE))
-    y_grid <- paste(y_grid_tmp, collapse = " ")
+    y_grid <- y_grid_tmp
   }
   
   args <- c(list(...), .list)
