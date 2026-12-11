@@ -44,7 +44,14 @@ test_that("bb_bar_color_manual works", {
   
   expect_is(bb, "billboarder")
   expect_is(bb$x$bb_opts$data$color, "JS_EVAL")
-  
+
+  # names with quotes are escaped (serialized as JSON)
+  dat <- data.frame(labels = c("l'eau", "le \"gaz\""), values = c(1, 2))
+  bb <- billboarder() %>%
+    bb_barchart(data = dat) %>%
+    bb_bar_color_manual(values = c("l'eau" = "steelblue", "le \"gaz\"" = "firebrick"))
+  colorjs <- as.character(bb$x$bb_opts$data$color)
+  expect_true(grepl('var colors = {"l\'eau":"steelblue","le \\"gaz\\"":"firebrick"};', colorjs, fixed = TRUE))
 })
 
 

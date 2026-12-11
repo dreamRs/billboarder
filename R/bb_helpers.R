@@ -226,21 +226,19 @@ bb_bar_color_manual <- function(bb, values) {
   if (is.null(categories))
     stop("This function must be called after 'bb_barchart'")
   
+  # categories and colors are serialized as JSON, so that names
+  # with quotes (e.g. "l'eau") don't break the JavaScript function
   colorjs <- htmlwidgets::JS(
     paste(
       "function(color, d) {",
-      paste0(
-        "var x = ", jsonlite::toJSON(categories), "; "
-      ),
-      paste(
-        sprintf(
-          "if (x[d.index] == '%s') { return '%s'; }",
-          names(values), unname(values)
-        ),
-        collapse = "\n"
-      ),
-      "else { return color; }",
-      "}", collapse = "\n"
+      paste0("var x = ", jsonlite::toJSON(as.character(categories)), ";"),
+      paste0("var colors = ", jsonlite::toJSON(as.list(values), auto_unbox = TRUE), ";"),
+      "if (d && typeof d.index !== 'undefined' && Object.prototype.hasOwnProperty.call(colors, x[d.index])) {",
+      "return colors[x[d.index]];",
+      "}",
+      "return color;",
+      "}",
+      sep = "\n"
     )
   )
   
