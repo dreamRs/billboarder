@@ -2,6 +2,21 @@
 
 /* global HTMLWidgets, bb, Shiny */
 
+// Proxy messages received before the chart is rendered (e.g. sent by an observer at
+// app startup) are kept here, by chart id, and applied once the chart is rendered.
+const billboarderPendingMessages = {};
+
+function applyPendingMessages(id, chart) {
+  const queue = billboarderPendingMessages[id];
+  if (!queue) {
+    return;
+  }
+  delete billboarderPendingMessages[id];
+  queue.forEach(function(apply) {
+    apply(chart);
+  });
+}
+
 HTMLWidgets.widget({
   name: "billboarder",
   type: "output",
@@ -11,6 +26,12 @@ HTMLWidgets.widget({
     let bb_opts = null;
 
     const head = document.head || document.getElementsByTagName("head")[0];
+
+    // <style> elements of the chart are placed in its container (removed with the
+    // widget, e.g. with removeUI()), or in <head> if there's no container.
+    function styleParent() {
+      return el.parentNode || head;
+    }
 
     function safeGetChartSize() {
       return {
@@ -26,13 +47,20 @@ HTMLWidgets.widget({
         styleEl = document.createElement("style");
         styleEl.id = styleId;
         styleEl.type = "text/css";
-        head.appendChild(styleEl);
+        styleParent().appendChild(styleEl);
       }
 
       if (styleEl.styleSheet) {
         styleEl.styleSheet.cssText = cssText;
       } else {
         styleEl.textContent = cssText;
+      }
+    }
+
+    function removeStyle(styleId) {
+      const styleEl = document.getElementById(styleId);
+      if (styleEl && styleEl.parentNode) {
+        styleEl.parentNode.removeChild(styleEl);
       }
     }
 
@@ -121,42 +149,28 @@ HTMLWidgets.widget({
       }
     }
 
-    function attachExportCallback(opts) {
-      if (typeof opts.export === "undefined") {
+    // Export link (bb_export()): the PNG is generated when the link is clicked
+    function setupExportLink(opts) {
+      const link = document.getElementById(el.id + "-export");
+
+      if (!link) {
         return;
       }
 
-      const userOnRendered = opts.onrendered;
+      if (typeof opts.export === "undefined" || opts.export === null) {
+        link.style.display = "none";
+        link.onclick = null;
+        return;
+      }
 
-      opts.onrendered = function() {
-        if (typeof userOnRendered === "function") {
-          userOnRendered.apply(this, arguments);
+      link.innerHTML = opts.export.download_label || "Export (.png)";
+      link.href = "#";
+      link.style.display = "inline-block";
+      link.onclick = function(event) {
+        event.preventDefault();
+        if (chart) {
+          exportChart(chart, opts.export.filename);
         }
-
-        const ctx = this;
-
-        setTimeout(function() {
-          if (!ctx || typeof ctx.export !== "function") {
-            return;
-          }
-
-          ctx.export("image/png", function(dataUrl) {
-            const link = document.getElementById(el.id + "-export");
-
-            if (!link) {
-              return;
-            }
-
-            link.download =
-              (typeof opts.export.filename !== "undefined"
-                ? opts.export.filename
-                : "export-" + Date.now()) + ".png";
-
-            link.innerHTML = opts.export.download_label || "Export (.png)";
-            link.href = dataUrl;
-            link.style.display = "inline-block";
-          });
-        }, 300);
       };
     }
 
@@ -181,11 +195,16 @@ HTMLWidgets.widget({
           " !important; }";
 
         upsertStyle(el.id + "-billboarder-opacity-style", css);
+      } else {
+        // style from a previous render (Shiny)
+        removeStyle(el.id + "-billboarder-opacity-style");
       }
     }
 
     function applyCustomStyles(opts) {
-      if (typeof opts.customStyle === "undefined") {
+      if (typeof opts.customStyle === "undefined" || opts.customStyle === null) {
+        // style from a previous render (Shiny)
+        removeStyle(el.id + "-billboarder-custom-style");
         return;
       }
 
@@ -258,7 +277,6 @@ HTMLWidgets.widget({
         }
 
         applyWidgetSizing(bb_opts);
-        attachExportCallback(bb_opts);
 
         destroyExistingChart();
         chart = bb.generate(bb_opts);
@@ -266,6 +284,8 @@ HTMLWidgets.widget({
         handleFlexdashboardResize();
         applyBillboarderSpecialStyles(bb_opts);
         applyCustomStyles(bb_opts);
+        setupExportLink(bb_opts);
+        applyPendingMessages(el.id, chart);
       },
 
       getChart: function() {
@@ -294,15 +314,24 @@ function get_billboard(id) {
 // Shiny ----
 
 if (HTMLWidgets.shinyMode) {
-  function withChart(message, callback) {
+  const withChart = function(message, callback) {
     const chart = get_billboard(message.id);
 
     if (!chart) {
+      // chart not rendered yet: apply message later (limited to avoid unbounded growth
+      // if the id never matches a chart)
+      const queue = billboarderPendingMessages[message.id] || [];
+      if (queue.length < 100) {
+        queue.push(function(renderedChart) {
+          callback(renderedChart, message.data, message);
+        });
+      }
+      billboarderPendingMessages[message.id] = queue;
       return;
     }
 
     callback(chart, message.data, message);
-  }
+  };
 
   Shiny.addCustomMessageHandler("update-billboard-data", function(message) {
     withChart(message, function(chart, data) {
@@ -450,14 +479,32 @@ if (HTMLWidgets.shinyMode) {
         return;
       }
 
-      chart.export("image/png", function(dataUrl) {
-        download(data.filename + ".png", dataUrl);
-      });
+      exportChart(chart, data && data.filename);
     });
   });
 }
 
 // Utils ----
+
+// Export chart to PNG and download it, default filename: export-<date-time>.png
+function exportChart(chart, filename) {
+  if (!chart || typeof chart.export !== "function") {
+    return;
+  }
+
+  const pad = function(n) {
+    return String(n).padStart(2, "0");
+  };
+  const now = new Date();
+  const name = filename
+    ? filename
+    : "export-" + now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) +
+      "-" + pad(now.getHours()) + "-" + pad(now.getMinutes()) + "-" + pad(now.getSeconds());
+
+  chart.export({ mimeType: "image/png" }, function(dataUrl) {
+    download(name + ".png", dataUrl);
+  });
+}
 
 function download(filename, dataImage) {
   const element = document.createElement("a");

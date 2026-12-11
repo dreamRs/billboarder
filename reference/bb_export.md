@@ -17,7 +17,9 @@ bb_export(bb, filename = NULL, download_label = "Export (.png)", ...)
 
 - filename:
 
-  A string of the filename, excluding extension (will be \`".png"\`).
+  A string of the filename, excluding extension (will be \`".png"\`). If
+  \`NULL\` (default), \`"export-\<date-time\>"\` is used, date and time
+  of the export.
 
 - download_label:
 

@@ -112,7 +112,7 @@ will be used as the x-axis, and the second one as the y-axis :</p>
 <span></span>
 <span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_barchart.html">bb_barchart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-ac96cb3ee4656e2e9ec3-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-ac96cb3ee4656e2e9ec3" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -136,7 +136,7 @@ but I recommend to use <code>tidyr::spread</code> or
 <span></span>
 <span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_barchart.html">bb_barchart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df.r</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-e5c8c404fe174e4c81bd-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-e5c8c404fe174e4c81bd" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -149,7 +149,7 @@ but I recommend to use <code>tidyr::spread</code> or
 <span>    data <span class="op">=</span> <span class="va">df</span>,</span>
 <span>    mapping <span class="op">=</span> <span class="fu"><a href="../reference/billboard-aes.html">bbaes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Var1</span>, y <span class="op">=</span> <span class="va">Freq</span>, group <span class="op">=</span> <span class="va">Var2</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-36aa3d2a04d42bbc2145-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-36aa3d2a04d42bbc2145" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -163,7 +163,7 @@ that case x-axis will be the index of that vector :</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_linechart.html">bb_linechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="op">-</span><span class="va">pi</span>, <span class="va">pi</span>, length.out <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-febe03efa1a2d8d52a86-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-febe03efa1a2d8d52a86" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -172,7 +172,7 @@ example an <code>area-step</code> :</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_linechart.html">bb_linechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">sin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="op">-</span><span class="va">pi</span>, <span class="va">pi</span>, length.out <span class="op">=</span> <span class="fl">10</span><span class="op">)</span><span class="op">)</span>, type <span class="op">=</span> <span class="st">"area-step"</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-1fb4450895fe099f74a1-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-1fb4450895fe099f74a1" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -198,7 +198,7 @@ example an <code>area-step</code> :</p>
 <span></span>
 <span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_linechart.html">bb_linechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df</span>, x <span class="op">=</span> <span class="st">"var_x"</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-10b3b7155e8045a1b2ad-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-10b3b7155e8045a1b2ad" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -225,7 +225,7 @@ mapped to the x-axis :</p>
 <span></span>
 <span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_linechart.html">bb_linechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-4018eef1a407a0df6b52-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-4018eef1a407a0df6b52" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -240,7 +240,7 @@ y variable (you can also specify a grouping variable) :</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_scatterplot.html">bb_scatterplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">iris</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">2</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-5b1b2f4ad92281566982-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-5b1b2f4ad92281566982" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -248,7 +248,7 @@ y variable (you can also specify a grouping variable) :</p>
 <code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_scatterplot.html">bb_scatterplot</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">iris</span>, x <span class="op">=</span> <span class="st">"Petal.Length"</span>, y <span class="op">=</span> <span class="st">"Petal.Width"</span>, group <span class="op">=</span> <span class="st">"Species"</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-25c3e940e6859592f801-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-25c3e940e6859592f801" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -267,7 +267,7 @@ y variable (you can also specify a grouping variable) :</p>
 <span></span>
 <span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_piechart.html">bb_piechart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-3f27c09be0c60bb52829-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-3f27c09be0c60bb52829" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -285,7 +285,7 @@ y variable (you can also specify a grouping variable) :</p>
 <span></span>
 <span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_donutchart.html">bb_donutchart</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-416566eb193bf50d04e6-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-416566eb193bf50d04e6" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>
@@ -299,7 +299,7 @@ with <code>bb_data(order = NULL)</code>.</p>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="../reference/billboarder-exports.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="../reference/bb_gaugechart.html">bb_gaugechart</a></span><span class="op">(</span>value <span class="op">=</span> <span class="fl">64</span><span class="op">)</span></span></code></pre></div>
-<div class="billboarder html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
+<div class="billboarder-container html-widget html-fill-item" style="width:100%;height:320px; position: relative;">
 <a id="htmlwidget-72cbf064100ce560a04c-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
 <div id="htmlwidget-72cbf064100ce560a04c" class="billboarder html-widget" style="width:100%;height:320px;" width="100%" height="320px"></div>
 </div>

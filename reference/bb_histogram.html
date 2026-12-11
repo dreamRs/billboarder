@@ -118,7 +118,7 @@ be used to calculate density if `x` is `NULL`.</p></dd>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> See also `vignette("ggplot2-in-packages")` for more information.</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">billboarder</span> package.</span>
 <span class="r-wrn co"><span class="r-pr">#&gt;</span>   Please report the issue at <span style="color: #0000BB; font-style: italic;">&lt;https://github.com/dreamRs/billboarder/issues&gt;</span>.</span>
-<div class="billboarder html-widget" style="width:700px;height:432.632880098888px; position: relative;">
+<div class="billboarder-container html-widget" style="width:700px;height:432.632880098888px; position: relative;">
   <a id="htmlwidget-8a1f8f4a61c98a07d1d5-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
   <div id="htmlwidget-8a1f8f4a61c98a07d1d5" class="billboarder html-widget" style="width:700px;height:432.632880098888px;" width="700" height="432.632880098888"></div>
 </div>
@@ -126,7 +126,7 @@ be used to calculate density if `x` is `NULL`.</p></dd>
 <span class="r-in"><span><span class="co"># with mapping</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="billboarder-exports.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">bb_histogram</span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="billboard-aes.html">bbaes</a></span><span class="op">(</span><span class="va">price</span><span class="op">)</span><span class="op">)</span></span></span>
-<div class="billboarder html-widget" style="width:700px;height:432.632880098888px; position: relative;">
+<div class="billboarder-container html-widget" style="width:700px;height:432.632880098888px; position: relative;">
   <a id="htmlwidget-75d0c44ec49b8be5d81c-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
   <div id="htmlwidget-75d0c44ec49b8be5d81c" class="billboarder html-widget" style="width:700px;height:432.632880098888px;" width="700" height="432.632880098888"></div>
 </div>
@@ -134,7 +134,7 @@ be used to calculate density if `x` is `NULL`.</p></dd>
 <span class="r-in"><span><span class="co"># equivalent to</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="billboarder-exports.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">bb_histogram</span><span class="op">(</span>data <span class="op">=</span> <span class="va">diamonds</span><span class="op">$</span><span class="va">price</span><span class="op">)</span></span></span>
-<div class="billboarder html-widget" style="width:700px;height:432.632880098888px; position: relative;">
+<div class="billboarder-container html-widget" style="width:700px;height:432.632880098888px; position: relative;">
   <a id="htmlwidget-ae1bd0606873ff51f72f-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
   <div id="htmlwidget-ae1bd0606873ff51f72f" class="billboarder html-widget" style="width:700px;height:432.632880098888px;" width="700" height="432.632880098888"></div>
 </div>
@@ -144,7 +144,7 @@ be used to calculate density if `x` is `NULL`.</p></dd>
 <span class="r-in"><span><span class="fu"><a href="billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="billboarder-exports.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">bb_histogram</span><span class="op">(</span>data <span class="op">=</span> <span class="va">diamonds</span>, x <span class="op">=</span> <span class="st">"price"</span>, binwidth <span class="op">=</span> <span class="fl">500</span><span class="op">)</span> <span class="op"><a href="billboarder-exports.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="bb_colors_manual.html">bb_colors_manual</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<div class="billboarder html-widget" style="width:700px;height:432.632880098888px; position: relative;">
+<div class="billboarder-container html-widget" style="width:700px;height:432.632880098888px; position: relative;">
   <a id="htmlwidget-d67ddf96bf8a1986c594-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
   <div id="htmlwidget-d67ddf96bf8a1986c594" class="billboarder html-widget" style="width:700px;height:432.632880098888px;" width="700" height="432.632880098888"></div>
 </div>
@@ -153,7 +153,7 @@ be used to calculate density if `x` is `NULL`.</p></dd>
 <span class="r-in"><span><span class="fu"><a href="billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="billboarder-exports.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">bb_histogram</span><span class="op">(</span>data <span class="op">=</span> <span class="va">diamonds</span>, x <span class="op">=</span> <span class="st">"price"</span>,</span></span>
 <span class="r-in"><span>               group <span class="op">=</span> <span class="st">"cut"</span>, binwidth <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span></span>
-<div class="billboarder html-widget" style="width:700px;height:432.632880098888px; position: relative;">
+<div class="billboarder-container html-widget" style="width:700px;height:432.632880098888px; position: relative;">
   <a id="htmlwidget-a92835ed3cd7bd7ea2cb-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
   <div id="htmlwidget-a92835ed3cd7bd7ea2cb" class="billboarder html-widget" style="width:700px;height:432.632880098888px;" width="700" height="432.632880098888"></div>
 </div>
@@ -162,7 +162,7 @@ be used to calculate density if `x` is `NULL`.</p></dd>
 <span class="r-in"><span><span class="fu"><a href="billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="billboarder-exports.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">bb_histogram</span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="billboard-aes.html">bbaes</a></span><span class="op">(</span><span class="va">price</span>, group <span class="op">=</span> <span class="va">cut</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>               binwidth <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span></span>
-<div class="billboarder html-widget" style="width:700px;height:432.632880098888px; position: relative;">
+<div class="billboarder-container html-widget" style="width:700px;height:432.632880098888px; position: relative;">
   <a id="htmlwidget-09ff493b1a21a946b633-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
   <div id="htmlwidget-09ff493b1a21a946b633" class="billboarder html-widget" style="width:700px;height:432.632880098888px;" width="700" height="432.632880098888"></div>
 </div>
@@ -171,7 +171,7 @@ be used to calculate density if `x` is `NULL`.</p></dd>
 <span class="r-in"><span><span class="fu"><a href="billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="billboarder-exports.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">bb_histogram</span><span class="op">(</span><span class="va">diamonds</span>, <span class="fu"><a href="billboard-aes.html">bbaes</a></span><span class="op">(</span><span class="va">price</span>, group <span class="op">=</span> <span class="va">cut</span><span class="op">)</span>,</span></span>
 <span class="r-in"><span>               stacked <span class="op">=</span> <span class="cn">TRUE</span>, binwidth <span class="op">=</span> <span class="fl">500</span><span class="op">)</span></span></span>
-<div class="billboarder html-widget" style="width:700px;height:432.632880098888px; position: relative;">
+<div class="billboarder-container html-widget" style="width:700px;height:432.632880098888px; position: relative;">
   <a id="htmlwidget-2b8c1b6f76d9c1c8298b-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
   <div id="htmlwidget-2b8c1b6f76d9c1c8298b" class="billboarder html-widget" style="width:700px;height:432.632880098888px;" width="700" height="432.632880098888"></div>
 </div>
@@ -184,7 +184,7 @@ be used to calculate density if `x` is `NULL`.</p></dd>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="billboarder.html">billboarder</a></span><span class="op">(</span><span class="op">)</span> <span class="op"><a href="billboarder-exports.html">%&gt;%</a></span></span></span>
 <span class="r-in"><span>  <span class="fu">bb_histogram</span><span class="op">(</span>data <span class="op">=</span> <span class="va">dat</span>, x <span class="op">=</span> <span class="st">"sample"</span>, binwidth <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span></span></span>
-<div class="billboarder html-widget" style="width:700px;height:432.632880098888px; position: relative;">
+<div class="billboarder-container html-widget" style="width:700px;height:432.632880098888px; position: relative;">
   <a id="htmlwidget-052c39e1c1e82010409b-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
   <div id="htmlwidget-052c39e1c1e82010409b" class="billboarder html-widget" style="width:700px;height:432.632880098888px;" width="700" height="432.632880098888"></div>
 </div>
@@ -201,7 +201,7 @@ be used to calculate density if `x` is `NULL`.</p></dd>
 <span class="r-in"><span>           text <span class="op">=</span> <span class="st">"mean of sample B"</span><span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">)</span></span></span>
-<div class="billboarder html-widget" style="width:700px;height:432.632880098888px; position: relative;">
+<div class="billboarder-container html-widget" style="width:700px;height:432.632880098888px; position: relative;">
   <a id="htmlwidget-e038f1220f5e280bbc8c-export" style="position:absolute; top:0; right:0; display:none; z-index:50;"></a>
   <div id="htmlwidget-e038f1220f5e280bbc8c" class="billboarder html-widget" style="width:700px;height:432.632880098888px;" width="700" height="432.632880098888"></div>
 </div>
