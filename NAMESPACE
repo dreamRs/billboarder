@@ -84,7 +84,6 @@ export(set_theme)
 export(suffix)
 importFrom(ggplot2,
   aes,
-  aes_string,
   geom_histogram,
   ggplot,
   layer_data
@@ -103,8 +102,16 @@ importFrom(htmlwidgets,
 importFrom(jsonlite,toJSON)
 importFrom(magrittr,"%>%")
 importFrom(rlang,
+  .data,
   as_label,
-  eval_tidy
+  as_quosure,
+  enquos,
+  eval_tidy,
+  is_formula,
+  names2,
+  new_quosure,
+  parse_quo,
+  quo_is_null
 )
 importFrom(shiny,shinyAppDir)
 importFrom(stats,

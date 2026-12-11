@@ -29,6 +29,7 @@ Suggests:
     testthat,
     knitr,
     rmarkdown,
-    covr
+    covr,
+    scales
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.1.1

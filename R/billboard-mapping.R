@@ -6,8 +6,6 @@
 #' @return A \code{billboard} \code{htmlwidget} object.
 #' @export
 #' 
-#' @importFrom ggplot2 aes
-#' 
 #' @note \code{bb_aes} is intended to use in a "piping" way. 
 #' \code{bbaes} is the equivalent to use inside a helper function
 #'  such as \code{bb_barchart}, \code{bb_scatterplot}...
@@ -53,25 +51,52 @@ bb_aes_string <- function(bb, ...) {
 
 #' @rdname billboard-aes
 #' @export
-#' @importFrom ggplot2 aes
+#' @importFrom rlang enquos quo_is_null
 bbaes <- function(...) {
-  mapping <- dropNulls(aes(...))
-  noname <- which(names(mapping) == "")
-  if (length(noname) == 1) {
-    names(mapping)[noname] <- "group"
-  }
-  mapping
+  mapping <- enquos(..., .ignore_empty = "all")
+  mapping <- mapping[!vapply(mapping, quo_is_null, FUN.VALUE = logical(1))]
+  new_bbaes(mapping)
 }
 
 #' @rdname billboard-aes
 #' @export
+#' @importFrom rlang is_formula as_quosure parse_quo new_quosure
 bbaes_string <- function(...) {
-  mapping <- dropNulls(aes_string(...))
-  noname <- which(names(mapping) == "")
-  if (length(noname) == 1) {
-    names(mapping)[noname] <- "group"
+  env <- parent.frame()
+  mapping <- dropNulls(list(...))
+  mapping <- lapply(
+    X = mapping,
+    FUN = function(x) {
+      if (is_formula(x)) {
+        as_quosure(x, env = env)
+      } else if (is.character(x)) {
+        parse_quo(x, env = env)
+      } else {
+        new_quosure(x, env = env)
+      }
+    }
+  )
+  new_bbaes(mapping)
+}
+
+# Name unnamed aesthetics by position, as ggplot2::aes() does for x and y,
+# then the third one is the group
+#' @importFrom rlang names2
+new_bbaes <- function(mapping) {
+  nms <- names2(mapping)
+  unnamed <- which(nms == "")
+  positions <- setdiff(c("x", "y", "group"), nms)
+  if (length(unnamed) > length(positions)) {
+    stop(
+      "bbaes: too many unnamed aesthetics, only x, y and group can be used without name.",
+      call. = FALSE
+    )
   }
-  mapping
+  names(mapping)[unnamed] <- positions[seq_along(unnamed)]
+  # x and y first, as with ggplot2::aes() (first variable is used for x-axis)
+  first <- intersect(c("x", "y"), names(mapping))
+  mapping <- mapping[c(first, setdiff(names(mapping), first))]
+  structure(as.list(mapping), class = "uneval")
 }
 
 

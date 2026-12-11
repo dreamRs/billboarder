@@ -187,10 +187,36 @@ test_that("bbmapping - ymin & ymax", {
 })
 
 
+test_that("bbaes - positional aesthetics and order", {
 
+  # unnamed aesthetics: x, y, then group
+  aes <- bbaes(Sepal.Length, Sepal.Width, Species)
+  expect_named(aes, c("x", "y", "group"))
+  expect_identical(rlang::as_label(aes$group), "Species")
 
+  # x and y are always first
+  aes <- bbaes(y = b, a)
+  expect_named(aes, c("x", "y"))
+  expect_identical(rlang::as_label(aes$x), "a")
 
+  # NULL aesthetics are removed
+  expect_named(bbaes(a, b, group = NULL), c("x", "y"))
 
+  # expressions are kept
+  dat <- data.frame(a = 1:3, b = c(2, 4, 6))
+  expect_identical(bbmapping(dat, bbaes(a, b / 2))[[2]], c(1, 2, 3))
 
+  expect_error(bbaes(a, b, c, d), "unnamed")
+})
 
+test_that("bbaes_string works", {
 
+  grp <- "Species"
+  aes <- bbaes_string("Sepal.Length", "Sepal.Width", grp)
+  expect_named(aes, c("x", "y", "group"))
+  expect_is(aes$x, "quosure")
+  expect_identical(rlang::as_label(aes$group), "Species")
+
+  dat <- data.frame(a = 1:3, b = c(2, 4, 6))
+  expect_identical(bbmapping(dat, bbaes_string(x = "a", y = "b / 2"))[[2]], c(1, 2, 3))
+})

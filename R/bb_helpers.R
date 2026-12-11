@@ -1127,7 +1127,8 @@ bb_densityplot <- function(bb, data, mapping = NULL, stacked = FALSE, stat = "de
 #' @seealso [bb_densityplot()]
 #'
 #' @importFrom stats reshape
-#' @importFrom ggplot2 ggplot aes_string geom_histogram layer_data
+#' @importFrom ggplot2 ggplot geom_histogram layer_data
+#' @importFrom rlang .data
 #' @importFrom htmlwidgets JS
 #'
 #' @examples
@@ -1238,7 +1239,7 @@ bb_histogram <- function(bb, data, mapping = NULL, stacked = FALSE, fill = FALSE
   if (is.null(group)) {
     # compute data with ggplot
     p <- ggplot2::ggplot(data = data)
-    p <- p + ggplot2::aes_string(x = x)
+    p <- p + ggplot2::aes(x = .data[[x]])
     p <- p + ggplot2::geom_histogram(bins = bins, binwidth = binwidth)
     
     # create json data
@@ -1252,7 +1253,7 @@ bb_histogram <- function(bb, data, mapping = NULL, stacked = FALSE, fill = FALSE
   } else {
     # compute data with ggplot
     p <- ggplot2::ggplot(data = data)
-    p <- p + ggplot2::aes_string(x = x, fill = group, text = group)
+    p <- p + ggplot2::aes(x = .data[[x]], fill = .data[[group]], text = .data[[group]])
     p <- p + ggplot2::geom_histogram(bins = bins, binwidth = binwidth)
     
     # create json data
@@ -1623,7 +1624,7 @@ bb_treemapchart <- function(bb, data, mapping = NULL, ...) {
       stop("bb_treemap: 'x' aesthetic must be provided", call. = FALSE)
     
     if (is.null(mapping$y))
-      mapping <- aes(!!!mapping, y = rep(1, length(!!mapping$x)))
+      mapping <- bbaes(!!!unclass(mapping), y = rep(1, length(!!mapping$x)))
     
     data <- bbmapping(data = data, mapping = mapping)
     
