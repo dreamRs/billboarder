@@ -11,7 +11,8 @@ bb_load(proxy, data = NULL, unload = NULL, ...)
 
 \item{data}{A \code{data.frame} with updated data.}
 
-\item{unload}{Ids (names) to data to unload.}
+\item{unload}{Ids (names) to data to unload, or \code{TRUE} to unload all data.
+If \code{NULL} (default), the value set with \code{\link{bb_unload}} is used, if any.}
 
 \item{...}{Arguments passed to method.}
 }

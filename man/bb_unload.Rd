@@ -9,11 +9,21 @@ bb_unload(proxy, ids = NULL)
 \arguments{
 \item{proxy}{A \code{billboardProxy} \code{htmlwidget} object.}
 
-\item{ids}{Data ids to unload.}
+\item{ids}{Data ids to unload, if \code{NULL} all data are unloaded.}
 }
 \value{
 A \code{billboardProxy} \code{htmlwidget} object.
 }
 \description{
-Unload data to the chart with proxy
+Mark data to be unloaded at the next update: use it before
+\code{\link{bb_load}} or a chart helper (\code{\link{bb_barchart}},
+\code{\link{bb_linechart}}, ...) used with a proxy.
+}
+\examples{
+\dontrun{
+# in a Shiny server, replace all data with new ones:
+billboarderProxy("mybb") \%>\%
+  bb_unload() \%>\%
+  bb_load(data = new_data)
+}
 }

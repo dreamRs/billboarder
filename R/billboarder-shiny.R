@@ -164,12 +164,15 @@ billboarderProxy <- function(shinyId, data = NULL, session = shiny::getDefaultRe
 #'
 #' @param proxy A \code{billboardProxy} \code{htmlwidget} object.
 #' @param data A \code{data.frame} with updated data.
-#' @param unload Ids (names) to data to unload.
+#' @param unload Ids (names) to data to unload, or \code{TRUE} to unload all data.
+#'  If \code{NULL} (default), the value set with \code{\link{bb_unload}} is used, if any.
 #' @param ... Arguments passed to method.
 #'
 #' @return A \code{billboardProxy} \code{htmlwidget} object.
 #' @export
 bb_load <- function(proxy, data = NULL, unload = NULL, ...) {
+  if (is.null(unload))
+    unload <- proxy$unload
   if (!is.null(data)) {
     if (nrow(data) == 1) {
       json <- lapply(X = as.list(data), FUN = list)
@@ -192,11 +195,23 @@ bb_load <- function(proxy, data = NULL, unload = NULL, ...) {
 
 #' Unload data to the chart with proxy
 #'
+#' Mark data to be unloaded at the next update: use it before
+#' \code{\link{bb_load}} or a chart helper (\code{\link{bb_barchart}},
+#' \code{\link{bb_linechart}}, ...) used with a proxy.
+#'
 #' @param proxy A \code{billboardProxy} \code{htmlwidget} object.
-#' @param ids Data ids to unload.
+#' @param ids Data ids to unload, if \code{NULL} all data are unloaded.
 #'
 #' @return A \code{billboardProxy} \code{htmlwidget} object.
 #' @export
+#'
+#' @examples
+#' \dontrun{
+#' # in a Shiny server, replace all data with new ones:
+#' billboarderProxy("mybb") %>%
+#'   bb_unload() %>%
+#'   bb_load(data = new_data)
+#' }
 bb_unload <- function(proxy, ids = NULL) {
   if (!is.null(ids)) {
     proxy$unload <- ids

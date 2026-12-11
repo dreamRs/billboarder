@@ -94,7 +94,30 @@ test_that("bb_unload works", {
   
   expect_is(proxy, "billboarder_Proxy")
   expect_identical(proxy$unload, "A")
-  
+
+  # bb_load() uses ids set with bb_unload()
+  dat <- data.frame(A = 1:3, B = 4:6)
+  billboarderProxy("mybb", session = session) %>%
+    bb_unload(ids = "A") %>%
+    bb_load(data = dat)
+  expect_identical(session$lastCustomMessage$type, "update-billboard-load")
+  expect_identical(session$lastCustomMessage$message$data$unload, list("A"))
+
+  billboarderProxy("mybb", session = session) %>%
+    bb_unload() %>%
+    bb_load(data = dat)
+  expect_true(session$lastCustomMessage$message$data$unload)
+
+  # explicit unload argument takes precedence
+  billboarderProxy("mybb", session = session) %>%
+    bb_unload() %>%
+    bb_load(data = dat, unload = "B")
+  expect_identical(session$lastCustomMessage$message$data$unload, list("B"))
+
+  # no unload by default
+  billboarderProxy("mybb", session = session) %>%
+    bb_load(data = dat)
+  expect_null(session$lastCustomMessage$message$data$unload)
 })
 
 
