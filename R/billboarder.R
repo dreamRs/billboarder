@@ -78,6 +78,14 @@ billboarder <- function(bb_opts = list(), data = NULL, width = NULL, height = NU
   if (is.null(bb_opts$interaction$inputType$touch))
     bb_opts$interaction$inputType$touch <- FALSE
   
+  # themes "minimal" and "light": grid lines are displayed by default, as with ggplot2
+  if (isTRUE(getOption("billboard.theme") %in% billboarder_themes())) {
+    if (is.null(bb_opts$grid$x$show))
+      bb_opts$grid$x$show <- TRUE
+    if (is.null(bb_opts$grid$y$show))
+      bb_opts$grid$y$show <- TRUE
+  }
+
   bb_empty <- getOption(x = "bb.empty")
   if (is.function(bb_empty))
     bb_empty <- bb_empty()
@@ -137,7 +145,12 @@ billboard_dependencies <- function() {
     x = "billboard.theme",
     default = "billboard.min.css"
   )
-  theme <- paste0("billboard/", theme)
+  if (theme %in% billboarder_themes()) {
+    # themes defined in billboarder, on top of billboard.js default theme
+    theme <- c("billboard/billboard.min.css", paste0("billboarder-", sub("\\.min\\.css$", "", theme), ".css"))
+  } else {
+    theme <- paste0("billboard/", theme)
+  }
   palette <- getOption(x = "billboard.palette", default = NULL)
   if (!is.null(palette)) {
     palette <- sprintf("<style>.bb-color-pattern {background-image: url('%s') !important;}</style>", palette)
@@ -152,6 +165,11 @@ billboard_dependencies <- function() {
     all_files = FALSE,
     head = palette
   )
+}
+
+# themes defined in billboarder (CSS in inst/htmlwidgets/lib/billboarder-<name>.css)
+billboarder_themes <- function() {
+  c("minimal.min.css", "light.min.css")
 }
 
 # all dependencies of billboarder() and bauge() widgets (d3-format is declared in YAML files)

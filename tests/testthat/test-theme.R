@@ -11,6 +11,34 @@ test_that("set_theme works", {
   
   set_theme("graph")
   expect_identical(getOption("billboard.theme"), "graph.min.css")
+
+  # minimal theme: CSS file exists, grid lines displayed by default
+  set_theme("minimal")
+  expect_identical(getOption("billboard.theme"), "minimal.min.css")
+  expect_true(file.exists(system.file("htmlwidgets/lib/billboarder-minimal.css", package = "billboarder")))
+  expect_identical(
+    billboard_dependencies()$stylesheet,
+    c("billboard/billboard.min.css", "billboarder-minimal.css", "billboarder.css")
+  )
+  bb <- billboarder()
+  expect_true(bb$x$bb_opts$grid$x$show)
+  expect_true(bb$x$bb_opts$grid$y$show)
+  bb <- billboarder(bb_opts = list(grid = list(x = list(show = FALSE))))
+  expect_false(bb$x$bb_opts$grid$x$show)
+
+  # light theme
+  set_theme("light")
+  expect_identical(getOption("billboard.theme"), "light.min.css")
+  expect_true(file.exists(system.file("htmlwidgets/lib/billboarder-light.css", package = "billboarder")))
+  expect_identical(
+    billboard_dependencies()$stylesheet,
+    c("billboard/billboard.min.css", "billboarder-light.css", "billboarder.css")
+  )
+  expect_true(billboarder()$x$bb_opts$grid$y$show)
+
+  set_theme("billboard")
+  expect_null(billboarder()$x$bb_opts$grid)
+  expect_identical(billboard_dependencies()$stylesheet, c("billboard/billboard.min.css", "billboarder.css"))
   
 })
 

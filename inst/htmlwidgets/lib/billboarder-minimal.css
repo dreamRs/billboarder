@@ -1,0 +1,33 @@
+/*
+ * billboarder "minimal" theme, inspired by ggplot2::theme_minimal():
+ * no background, no axis lines and ticks, light grey grid lines, grey axis text.
+ * Sizes are those of ggplot2 with base_size = 11 (1pt = 1.333px).
+ */
+.bb svg{font-family:sans-serif;font-size:11.7px}
+.bb path,.bb line{stroke:#ebebeb}
+.bb text,.bb .bb-button{fill:#4d4d4d}
+/* axes: no line, no ticks */
+.bb-axis .domain,.bb-axis .tick line{display:none}
+.bb-axis .tick text{fill:#4d4d4d;font-size:11.7px}
+.bb-axis-x-label,.bb-axis-y-label,.bb-axis-y2-label{fill:#000;font-size:14.7px}
+/* grid: plain light grey lines */
+.bb-grid line{stroke:#ebebeb}
+.bb-grid text{fill:#4d4d4d}
+.bb-xgrid,.bb-ygrid{stroke-dasharray:none;stroke-width:1.4px}
+.bb-xgrid-focus line,.bb-ygrid-focus line{stroke:#bdbdbd}
+/* data: lines as thick as ggplot2 default (linewidth = 0.5) */
+.bb-line{stroke-width:1.5px}
+/* title, legend */
+.bb text.bb-title{font:17.6px sans-serif;font-weight:normal;fill:#000}
+.bb-legend-item text{fill:#000;font-size:11.7px}
+.bb-legend-background{fill:none;stroke:none}
+.bb-text.bb-empty{fill:#4d4d4d}
+/* tooltip: white, light border */
+.bb-tooltip{opacity:.95;box-shadow:0 1px 4px rgba(0,0,0,.15);border:1px solid #ebebeb;font-family:sans-serif}
+.bb-tooltip tr{border:none}
+.bb-tooltip th{background-color:#fff;color:#000;font-size:12px;font-weight:bold;border-bottom:1px solid #ebebeb;padding:4px 8px}
+.bb-tooltip td{font-size:12px;color:#4d4d4d;background-color:#fff;border-left:none;padding:3px 8px}
+/* arcs (pie, donut, gauge) */
+.bb-chart-arc path{stroke:#fff}
+.bb-chart-arcs-background{fill:#ebebeb}
+.bb-chart-arcs .bb-chart-arcs-gauge-min,.bb-chart-arcs .bb-chart-arcs-gauge-max{fill:#4d4d4d}

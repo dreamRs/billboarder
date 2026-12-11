@@ -2,7 +2,11 @@
 #' Set theme and default colors for Billboard charts
 #'
 #' @param name Name of the theme, possible values are : `"billboard"`,
-#'  `"insight"`, `"graph"`, `"datalab"`, `"modern"`.
+#'  `"insight"`, `"graph"`, `"datalab"`, `"modern"`, `"minimal"`, `"light"`.
+#'  Theme `"minimal"` is inspired by `ggplot2::theme_minimal()`: no axis lines and ticks,
+#'  light grey grid lines (displayed by default with this theme).
+#'  Theme `"light"` is inspired by `ggplot2::theme_light()`: light grey panel border
+#'  and axis ticks, light grey grid lines (displayed by default with this theme).
 #' 
 #' @note You can only use one theme and palette at a time (in Shiny applications or Markdown documents).
 #'
@@ -28,7 +32,7 @@
 #'   bb_legend(position = "inset", inset = list(anchor = "top-right")) %>% 
 #'   bb_labs(title = "Renewable energy production",
 #'           caption = "Data source: RTE (https://opendata.rte-france.com)")
-set_theme <- function(name = c("billboard", "insight", "graph", "datalab", "modern")) {
+set_theme <- function(name = c("billboard", "insight", "graph", "datalab", "modern", "minimal", "light")) {
   name <- match.arg(arg = name)
   options("billboard.theme" = paste0(name, ".min.css"))
 }
