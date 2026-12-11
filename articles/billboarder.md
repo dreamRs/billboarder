@@ -6,7 +6,7 @@ color palette.
 
 ``` r
 
-set_theme("insight")
+set_theme("light")
 set_color_palette(scales::brewer_pal(palette = "Set1")(9))
 ```
 

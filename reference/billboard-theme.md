@@ -5,7 +5,9 @@ Set theme and default colors for Billboard charts
 ## Usage
 
 ``` r
-set_theme(name = c("billboard", "insight", "graph", "datalab", "modern"))
+set_theme(
+  name = c("billboard", "insight", "graph", "datalab", "modern", "minimal", "light")
+)
 
 set_color_palette(colors)
 ```
@@ -15,7 +17,13 @@ set_color_palette(colors)
 - name:
 
   Name of the theme, possible values are : \`"billboard"\`,
-  \`"insight"\`, \`"graph"\`, \`"datalab"\`, \`"modern"\`.
+  \`"insight"\`, \`"graph"\`, \`"datalab"\`, \`"modern"\`,
+  \`"minimal"\`, \`"light"\`. Theme \`"minimal"\` is inspired by
+  \`ggplot2::theme_minimal()\`: no axis lines and ticks, light grey grid
+  lines (displayed by default with this theme). Theme \`"light"\` is
+  inspired by \`ggplot2::theme_light()\`: light grey panel border and
+  axis ticks, light grey grid lines (displayed by default with this
+  theme).
 
 - colors:
 
