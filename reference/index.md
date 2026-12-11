@@ -240,5 +240,9 @@
 - [`proxy_example()`](https://dreamrs.github.io/billboarder/reference/proxy_example.md)
   : Proxy use example
 
+- [`set_d3_locale()`](https://dreamrs.github.io/billboarder/reference/set_d3_locale.md)
+  [`d3_locales()`](https://dreamrs.github.io/billboarder/reference/set_d3_locale.md)
+  : Set locale for numbers formatted with d3.js
+
 - [`suffix()`](https://dreamrs.github.io/billboarder/reference/suffix.md)
   : Shortcut to add a suffix value to axis labels
