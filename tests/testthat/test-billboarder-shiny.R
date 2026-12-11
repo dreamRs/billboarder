@@ -307,6 +307,19 @@ test_that("bb_proxy_tooltip works", {
   
   expect_is(proxy, "billboarder_Proxy")
   expect_identical(session$lastCustomMessage$type, "update-billboard-tooltip-show")
+  # x and index are not wrapped in 'data'
+  expect_identical(session$lastCustomMessage$message$data, list(x = 5))
+
+  billboarderProxy("mybb", session = session) %>%
+    bb_proxy_tooltip(index = 2)
+  expect_identical(session$lastCustomMessage$message$data, list(index = 2))
+
+  billboarderProxy("mybb", session = session) %>%
+    bb_proxy_tooltip(data = list(x = 30, id = "a", value = 2))
+  expect_identical(
+    session$lastCustomMessage$message$data,
+    list(data = list(x = 30, id = "a", value = 2))
+  )
   
   proxy <- billboarderProxy("mybb", session = session) %>% 
     bb_proxy_tooltip(x = 5, what = "hide")

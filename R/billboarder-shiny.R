@@ -509,16 +509,20 @@ bb_proxy_legend <- function(proxy, what = c("show", "hide"), targetIds = NULL) {
 #' @param what \code{show} or \code{hide} the legend.
 #' @param x x value on which the tooltip must appear.
 #' @param index Index on the x-axis on which the tooltip must appear.
-#' @param ... Additional arguments passed to method.
+#' @param ... Additional arguments passed to method, for example, with
+#'  an ungrouped tooltip (\code{bb_tooltip(grouped = FALSE)}), the data point to use:
+#'  \code{data = list(x = 30, id = "serie1", value = 2)}.
 #' 
 #' @return A \code{billboardProxy} \code{htmlwidget} object.
 #' @export
 bb_proxy_tooltip <- function(proxy, what = c("show", "hide"), x = NULL, index = NULL, ...) {
   what <- match.arg(what)
+  # arguments are sent as is to chart.tooltip.show(), not wrapped in 'data'
+  # (which is interpreted by billboard.js as a data point: {x, id, value})
   data <- list(x = x, index = index, ...)
   data <- dropNulls(data)
   if (what == "show") {
-    .bb_proxy(proxy, "tooltip-show", data = data)
+    .bb_proxy2(proxy, "tooltip-show", data)
   } else {
     .bb_proxy(proxy, "tooltip-hide", data = list())
   }

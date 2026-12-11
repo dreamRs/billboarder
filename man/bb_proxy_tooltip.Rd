@@ -15,7 +15,9 @@ bb_proxy_tooltip(proxy, what = c("show", "hide"), x = NULL, index = NULL, ...)
 
 \item{index}{Index on the x-axis on which the tooltip must appear.}
 
-\item{...}{Additional arguments passed to method.}
+\item{...}{Additional arguments passed to method, for example, with
+an ungrouped tooltip (\code{bb_tooltip(grouped = FALSE)}), the data point to use:
+\code{data = list(x = 30, id = "serie1", value = 2)}.}
 }
 \value{
 A \code{billboardProxy} \code{htmlwidget} object.
