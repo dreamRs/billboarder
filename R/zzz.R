@@ -17,11 +17,9 @@ bb_empty <- function() {
     )))),
     legend = list(show = FALSE),
     tooltip = list(show = FALSE),
-    customstyle = list(
-      custom_style = paste(
-        ".bb-ygrid-line.empty line{stroke: transparent;}",
-        ".bb-ygrid-line.empty text{font-size: 200%;}"
-      )
+    customStyle = c(
+      ".bb-ygrid-line.empty line{stroke: transparent;}",
+      ".bb-ygrid-line.empty text{font-size: 200%;}"
     )
   )
 }
