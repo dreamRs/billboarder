@@ -89,13 +89,13 @@ bbmapping <- function(data, mapping) {
       FUN = eval_tidy,
       data = data
     )
-    if (inherits(json[["x"]], what = c("character", "factor")) & anyDuplicated(json[["x"]])) {
+    if (inherits(json[["x"]], what = c("character", "factor")) && anyDuplicated(json[["x"]]) > 0) {
       json[["y"]] <- tapply(X = json[["y"]], INDEX = json[["x"]], FUN = sum, na.rm = TRUE)
       json[["x"]] <- names(json[["y"]])
       json[["y"]] <- as.vector(unname(json[["y"]]))
       message("Non unique values in '", as_label(mapping$x), "' : calculating sum of '", as_label(mapping$y), "'")
     }
-    if (!is.null(mapping$ymin) & !is.null(mapping$ymax)) {
+    if (!is.null(mapping$ymin) && !is.null(mapping$ymax)) {
       json[["y"]] <- lapply(
         X = seq_along(json[["y"]]),
         FUN = function(i) {
@@ -119,7 +119,7 @@ bbmapping <- function(data, mapping) {
       X = stats::setNames(n_, n_),
       FUN = function(iii) {
         if (!is.null(mapping$y)) {
-          if (!is.null(mapping$ymin) & !is.null(mapping$ymax)) {
+          if (!is.null(mapping$ymin) && !is.null(mapping$ymax)) {
             ymin_ <- eval_tidy(mapping$ymin, data = data_split[[iii]])
             ymax_ <- eval_tidy(mapping$ymax, data = data_split[[iii]])
             y_ <- eval_tidy(mapping$y, data = data_split[[iii]])

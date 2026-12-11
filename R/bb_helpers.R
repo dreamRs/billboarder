@@ -985,7 +985,7 @@ bb_densityplot <- function(bb, data, mapping = NULL, stacked = FALSE, stat = "de
     data <- data.frame(x = data)
     x <- "x"
     if (!is.null(group)) {
-      if (!(is.vector(group) | is.factor(group))) {
+      if (!(is.vector(group) || is.factor(group))) {
         stop("If 'data' is a vector, 'group' must be a vector of the same length if specified.")
       }
       data$group <- group
@@ -1052,7 +1052,7 @@ bb_densityplot <- function(bb, data, mapping = NULL, stacked = FALSE, stat = "de
       ypadding <- 0
     }
     json <- unlist(json, recursive = FALSE)
-    if (stacked | fill) {
+    if (stacked || fill) {
       groups <- list(groups)
     } else {
       groups <- NULL
@@ -1207,7 +1207,7 @@ bb_histogram <- function(bb, data, mapping = NULL, stacked = FALSE, fill = FALSE
     data <- data.frame(x = data)
     x <- "x"
     if (!is.null(group)) {
-      if (!(is.vector(group) | is.factor(group))) {
+      if (!(is.vector(group) || is.factor(group))) {
         stop("If 'data' is a vector, 'group' must be a vector of the same length if specified.")
       }
       data$group <- group
@@ -1278,7 +1278,7 @@ bb_histogram <- function(bb, data, mapping = NULL, stacked = FALSE, fill = FALSE
     datr$x <- round(datr$x, 3)
     json <- as.list(datr)
     
-    if (stacked | fill) {
+    if (stacked || fill) {
       groups <- list(as.character(unique(data[[group]])))
     } else {
       groups <- NULL
@@ -1537,11 +1537,6 @@ bb_radarchart <- function(bb, data, mapping = NULL, ...) {
       json <- as.list(data[c(x, y)])
     }
     names(json)[which(names(json) == x)] <- getOption("billboarder-x", default = "bb-x")
-    data_opt <- list(
-      x = getOption("billboarder-x", default = "bb-x"),
-      json = json,
-      type = "radar"
-    )
     
   } else {
     
