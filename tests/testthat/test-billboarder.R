@@ -33,7 +33,12 @@ test_that("billboarder empty (function) works", {
   bb <- billboarder()
   
   expect_is(bb, "billboarder")
-  
+
+  # option "bb.empty.text" is read when the chart is created
+  old <- options("bb.empty.text" = "Pas de donn\u00e9es")
+  on.exit(options(old), add = TRUE)
+  bb <- billboarder()
+  expect_identical(bb$x$bb_empty$grid$y$lines[[1]]$text, "Pas de donn\u00e9es")
 })
 
 

@@ -1,5 +1,8 @@
 .onLoad <- function(libname, pkgname) {
-  options("bb.empty" = bb_empty())
+  # don't override an option set by the user (e.g. in .Rprofile),
+  # and store the function so that option "bb.empty.text" is read when the chart is created
+  if (is.null(getOption("bb.empty")))
+    options("bb.empty" = bb_empty)
   invisible()
 }
 
