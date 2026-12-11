@@ -9,7 +9,8 @@ bb_export(bb, filename = NULL, download_label = "Export (.png)", ...)
 \arguments{
 \item{bb}{A [billboarder()] `htmlwidget` object or a [billboarderProxy()] `htmlwidget` object.}
 
-\item{filename}{A string of the filename, excluding extension (will be `".png"`).}
+\item{filename}{A string of the filename, excluding extension (will be `".png"`).
+If `NULL` (default), `"export-<date-time>"` is used, date and time of the export.}
 
 \item{download_label}{Label to appear on the link to download PNG.}
 

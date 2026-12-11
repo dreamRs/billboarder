@@ -136,42 +136,28 @@ HTMLWidgets.widget({
       }
     }
 
-    function attachExportCallback(opts) {
-      if (typeof opts.export === "undefined") {
+    // Export link (bb_export()): the PNG is generated when the link is clicked
+    function setupExportLink(opts) {
+      const link = document.getElementById(el.id + "-export");
+
+      if (!link) {
         return;
       }
 
-      const userOnRendered = opts.onrendered;
+      if (typeof opts.export === "undefined" || opts.export === null) {
+        link.style.display = "none";
+        link.onclick = null;
+        return;
+      }
 
-      opts.onrendered = function() {
-        if (typeof userOnRendered === "function") {
-          userOnRendered.apply(this, arguments);
+      link.innerHTML = opts.export.download_label || "Export (.png)";
+      link.href = "#";
+      link.style.display = "inline-block";
+      link.onclick = function(event) {
+        event.preventDefault();
+        if (chart) {
+          exportChart(chart, opts.export.filename);
         }
-
-        const ctx = this;
-
-        setTimeout(function() {
-          if (!ctx || typeof ctx.export !== "function") {
-            return;
-          }
-
-          ctx.export("image/png", function(dataUrl) {
-            const link = document.getElementById(el.id + "-export");
-
-            if (!link) {
-              return;
-            }
-
-            link.download =
-              (typeof opts.export.filename !== "undefined"
-                ? opts.export.filename
-                : "export-" + Date.now()) + ".png";
-
-            link.innerHTML = opts.export.download_label || "Export (.png)";
-            link.href = dataUrl;
-            link.style.display = "inline-block";
-          });
-        }, 300);
       };
     }
 
@@ -273,7 +259,6 @@ HTMLWidgets.widget({
         }
 
         applyWidgetSizing(bb_opts);
-        attachExportCallback(bb_opts);
 
         destroyExistingChart();
         chart = bb.generate(bb_opts);
@@ -281,6 +266,7 @@ HTMLWidgets.widget({
         handleFlexdashboardResize();
         applyBillboarderSpecialStyles(bb_opts);
         applyCustomStyles(bb_opts);
+        setupExportLink(bb_opts);
         applyPendingMessages(el.id, chart);
       },
 
@@ -475,14 +461,32 @@ if (HTMLWidgets.shinyMode) {
         return;
       }
 
-      chart.export("image/png", function(dataUrl) {
-        download(data.filename + ".png", dataUrl);
-      });
+      exportChart(chart, data && data.filename);
     });
   });
 }
 
 // Utils ----
+
+// Export chart to PNG and download it, default filename: export-<date-time>.png
+function exportChart(chart, filename) {
+  if (!chart || typeof chart.export !== "function") {
+    return;
+  }
+
+  const pad = function(n) {
+    return String(n).padStart(2, "0");
+  };
+  const now = new Date();
+  const name = filename
+    ? filename
+    : "export-" + now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) +
+      "-" + pad(now.getHours()) + "-" + pad(now.getMinutes()) + "-" + pad(now.getSeconds());
+
+  chart.export({ mimeType: "image/png" }, function(dataUrl) {
+    download(name + ".png", dataUrl);
+  });
+}
 
 function download(filename, dataImage) {
   const element = document.createElement("a");

@@ -55,3 +55,27 @@ test_that("bb_data works with mapping", {
   expect_identical(session$lastCustomMessage$message$data$x, "annee")
   expect_named(session$lastCustomMessage$message$data$json, c("annee", "prod"))
 })
+
+
+test_that("bb_export works", {
+
+  # default filename is set in JavaScript, at export time
+  bb <- billboarder() %>% bb_export()
+  expect_identical(bb$x$bb_opts$export, list(download_label = "Export (.png)"))
+
+  bb <- billboarder() %>% bb_export(filename = "my-chart", download_label = "Download")
+  expect_identical(bb$x$bb_opts$export, list(filename = "my-chart", download_label = "Download"))
+
+  session <- as.environment(list(
+    ns = identity,
+    sendCustomMessage = function(type, message) {
+      session$lastCustomMessage <- list(type = type, message = message)
+    }
+  ))
+  billboarderProxy("mybb", session = session) %>% bb_export(filename = "my-chart")
+  expect_identical(session$lastCustomMessage$type, "update-billboard-export")
+  expect_identical(session$lastCustomMessage$message$data, list(filename = "my-chart"))
+
+  billboarderProxy("mybb", session = session) %>% bb_export()
+  expect_length(session$lastCustomMessage$message$data, 0)
+})

@@ -880,6 +880,7 @@ bb_treemap <- function(bb, ...) {
 #'
 #' @param bb A [billboarder()] `htmlwidget` object or a [billboarderProxy()] `htmlwidget` object.
 #' @param filename A string of the filename, excluding extension (will be `".png"`).
+#'  If `NULL` (default), `"export-<date-time>"` is used, date and time of the export.
 #' @param download_label Label to appear on the link to download PNG.
 #' @param ... Additional arguments (not used).
 #'
@@ -953,12 +954,11 @@ bb_treemap <- function(bb, ...) {
 #'   shinyApp(ui, server)
 #' }
 bb_export <- function(bb, filename = NULL, download_label = "Export (.png)", ...) {
-  if (is.null(filename))
-    filename <- paste0("export-", Sys.time())
+  # if filename is NULL, default is set in JavaScript at export time: "export-<date-time>"
   if (inherits(bb, "billboarder_Proxy")) {
-    .bb_proxy(bb, "export", filename = filename)
+    .bb_proxy2(bb, "export", dropNulls(list(filename = filename)))
   } else {
-    .bb_opt(bb, "export", filename = filename, download_label = download_label)
+    .bb_opt2(bb, "export", dropNulls(list(filename = filename, download_label = download_label)))
   }
 }
 
