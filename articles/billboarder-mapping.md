@@ -150,12 +150,4 @@ variable names :
 
 billboarder(data = prod_filiere_long) %>% 
   bb_barchart(mapping = bbaes_string(x = "annee", y = "prod", group = "branche"))
-#> Warning: `aes_string()` was deprecated in ggplot2 3.0.0.
-#> ℹ Please use tidy evaluation idioms with `aes()`.
-#> ℹ See also `vignette("ggplot2-in-packages")` for more information.
-#> ℹ The deprecated feature was likely used in the billboarder package.
-#>   Please report the issue at <https://github.com/dreamRs/billboarder/issues>.
-#> This warning is displayed once per session.
-#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-#> generated.
 ```

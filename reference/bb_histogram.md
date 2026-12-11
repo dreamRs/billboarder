@@ -68,11 +68,6 @@ data("diamonds", package = "ggplot2")
 # one variable
 billboarder() %>%
   bb_histogram(data = diamonds, x = "price")
-#> Warning: `aes_string()` was deprecated in ggplot2 3.0.0.
-#> ℹ Please use tidy evaluation idioms with `aes()`.
-#> ℹ See also `vignette("ggplot2-in-packages")` for more information.
-#> ℹ The deprecated feature was likely used in the billboarder package.
-#>   Please report the issue at <https://github.com/dreamRs/billboarder/issues>.
 
   
   
