@@ -14,8 +14,11 @@ bb_proxy_transform(proxy, type, targetIds = NULL)
 \item{targetIds}{Specify targets to be transformed. If not given, all targets will be the candidate.}
 }
 \value{
-A \code{billboardProxy} \code{htmlwidget} object.
+The \code{billboardProxy} \code{htmlwidget} object, unchanged.
 }
 \description{
-Update chart type with proxy
+Deprecated: this function has no effect since version 0.3.0
+(billboard.js doesn't provide this feature). To change the type of
+series, load the data again with \code{types}, e.g.
+\code{bb_load(proxy, data = data, types = list(serie1 = "spline"))}.
 }

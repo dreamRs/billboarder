@@ -388,4 +388,10 @@ test_that("bb_proxy_flow works", {
 })
 
 
+test_that("bb_proxy_transform returns the proxy", {
 
+  session <- as.environment(list(ns = identity, sendCustomMessage = function(type, message) NULL))
+  proxy <- billboarderProxy("mybb", session = session)
+  expect_warning(res <- bb_proxy_transform(proxy, type = "line"), "deprecated")
+  expect_identical(res, proxy)
+})

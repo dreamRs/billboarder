@@ -345,14 +345,25 @@ bb_proxy_xs <- function(proxy, xs) {
 
 #' Update chart type with proxy
 #'
+#' Deprecated: this function has no effect since version 0.3.0
+#' (billboard.js doesn't provide this feature). To change the type of
+#' series, load the data again with \code{types}, e.g.
+#' \code{bb_load(proxy, data = data, types = list(serie1 = "spline"))}.
+#'
 #' @param proxy A \code{billboardProxy} \code{htmlwidget} object.
 #' @param type Specify the type to be transformed.
 #' @param targetIds Specify targets to be transformed. If not given, all targets will be the candidate.
 #'
-#' @return A \code{billboardProxy} \code{htmlwidget} object.
+#' @return The \code{billboardProxy} \code{htmlwidget} object, unchanged.
 #' @export
 bb_proxy_transform <- function(proxy, type, targetIds = NULL) {
-  warning("bb_proxy_transform: this function has been deprecated as of version 0.3.0 and is no longer available.")
+  warning(
+    "bb_proxy_transform: this function has been deprecated as of version 0.3.0 and has no effect, ",
+    "use bb_load(proxy, data = data, types = list(...)) to change the type of series.",
+    call. = FALSE
+  )
+  # return the proxy, so that a pipe continues to work
+  invisible(proxy)
 }
 
 
