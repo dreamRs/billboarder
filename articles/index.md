@@ -13,3 +13,5 @@
   options](https://dreamrs.github.io/billboarder/articles/extra/lines-options.md):
 - [Linked
   tooltip](https://dreamrs.github.io/billboarder/articles/extra/linked-tooltip.md):
+- [Time
+  series](https://dreamrs.github.io/billboarder/articles/extra/timeseries.md):
