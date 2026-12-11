@@ -2,6 +2,21 @@
 
 /* global HTMLWidgets, bb, Shiny */
 
+// Proxy messages received before the chart is rendered (e.g. sent by an observer at
+// app startup) are kept here, by chart id, and applied once the chart is rendered.
+const billboarderPendingMessages = {};
+
+function applyPendingMessages(id, chart) {
+  const queue = billboarderPendingMessages[id];
+  if (!queue) {
+    return;
+  }
+  delete billboarderPendingMessages[id];
+  queue.forEach(function(apply) {
+    apply(chart);
+  });
+}
+
 HTMLWidgets.widget({
   name: "billboarder",
   type: "output",
@@ -266,6 +281,7 @@ HTMLWidgets.widget({
         handleFlexdashboardResize();
         applyBillboarderSpecialStyles(bb_opts);
         applyCustomStyles(bb_opts);
+        applyPendingMessages(el.id, chart);
       },
 
       getChart: function() {
@@ -294,15 +310,24 @@ function get_billboard(id) {
 // Shiny ----
 
 if (HTMLWidgets.shinyMode) {
-  function withChart(message, callback) {
+  const withChart = function(message, callback) {
     const chart = get_billboard(message.id);
 
     if (!chart) {
+      // chart not rendered yet: apply message later (limited to avoid unbounded growth
+      // if the id never matches a chart)
+      const queue = billboarderPendingMessages[message.id] || [];
+      if (queue.length < 100) {
+        queue.push(function(renderedChart) {
+          callback(renderedChart, message.data, message);
+        });
+      }
+      billboarderPendingMessages[message.id] = queue;
       return;
     }
 
     callback(chart, message.data, message);
-  }
+  };
 
   Shiny.addCustomMessageHandler("update-billboard-data", function(message) {
     withChart(message, function(chart, data) {
