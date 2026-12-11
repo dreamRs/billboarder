@@ -269,7 +269,8 @@ bb_categories <- function(bb, categories) {
   
   if ("billboarder_Proxy" %in% class(bb)) {
     
-    bb <- .bb_proxy(bb, "categories", categories)
+    # as.list(): always sent as a JSON array, even with only one category
+    bb <- .bb_proxy2(bb, "categories", as.list(as.character(categories)))
     
   } else {
     

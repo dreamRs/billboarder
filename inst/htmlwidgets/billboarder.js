@@ -362,7 +362,7 @@ if (HTMLWidgets.shinyMode) {
 
   Shiny.addCustomMessageHandler("update-billboard-categories", function(message) {
     withChart(message, function(chart, data) {
-      chart.categories(Array.isArray(data) ? data[0] : data);
+      chart.categories(data);
     });
   });
 

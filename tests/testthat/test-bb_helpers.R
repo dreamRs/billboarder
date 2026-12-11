@@ -306,5 +306,26 @@ test_that("bb_radarchart works", {
 })
 
 
+test_that("bb_categories works with proxy", {
 
+  session <- as.environment(list(
+    ns = identity,
+    sendCustomMessage = function(type, message) {
+      session$lastCustomMessage <- list(type = type, message = message)
+    }
+  ))
 
+  billboarderProxy("mybb", session = session) %>%
+    bb_categories(categories = c("Paris", "Lyon"))
+  expect_identical(session$lastCustomMessage$type, "update-billboard-categories")
+  expect_identical(session$lastCustomMessage$message$data, list("Paris", "Lyon"))
+
+  # only one category: still an array
+  billboarderProxy("mybb", session = session) %>%
+    bb_categories(categories = factor("Paris"))
+  expect_identical(session$lastCustomMessage$message$data, list("Paris"))
+  expect_identical(
+    as.character(jsonlite::toJSON(session$lastCustomMessage$message$data, auto_unbox = TRUE)),
+    '["Paris"]'
+  )
+})
