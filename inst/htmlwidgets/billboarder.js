@@ -27,6 +27,12 @@ HTMLWidgets.widget({
 
     const head = document.head || document.getElementsByTagName("head")[0];
 
+    // <style> elements of the chart are placed in its container (removed with the
+    // widget, e.g. with removeUI()), or in <head> if there's no container.
+    function styleParent() {
+      return el.parentNode || head;
+    }
+
     function safeGetChartSize() {
       return {
         width: el.clientWidth || width || 0,
@@ -41,13 +47,20 @@ HTMLWidgets.widget({
         styleEl = document.createElement("style");
         styleEl.id = styleId;
         styleEl.type = "text/css";
-        head.appendChild(styleEl);
+        styleParent().appendChild(styleEl);
       }
 
       if (styleEl.styleSheet) {
         styleEl.styleSheet.cssText = cssText;
       } else {
         styleEl.textContent = cssText;
+      }
+    }
+
+    function removeStyle(styleId) {
+      const styleEl = document.getElementById(styleId);
+      if (styleEl && styleEl.parentNode) {
+        styleEl.parentNode.removeChild(styleEl);
       }
     }
 
@@ -182,11 +195,16 @@ HTMLWidgets.widget({
           " !important; }";
 
         upsertStyle(el.id + "-billboarder-opacity-style", css);
+      } else {
+        // style from a previous render (Shiny)
+        removeStyle(el.id + "-billboarder-opacity-style");
       }
     }
 
     function applyCustomStyles(opts) {
-      if (typeof opts.customStyle === "undefined") {
+      if (typeof opts.customStyle === "undefined" || opts.customStyle === null) {
+        // style from a previous render (Shiny)
+        removeStyle(el.id + "-billboarder-custom-style");
         return;
       }
 

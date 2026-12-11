@@ -60,3 +60,15 @@ test_that("billboard_dependency works", {
 })
 
 
+test_that("billboarder_html container has not the classes of the widget", {
+
+  bbhtml <- billboarder_html(
+    id = "mybb", style = "width:100%;height:400px;",
+    class = "billboarder html-widget-output shiny-report-size html-fill-item"
+  )
+  container_class <- bbhtml$attribs$class
+  expect_identical(container_class, "billboarder-container html-widget-output html-fill-item")
+  # the widget itself keeps its classes
+  widget <- htmltools::tagQuery(bbhtml)$find("#mybb")$selectedTags()[[1]]
+  expect_identical(widget$attribs$class, "billboarder html-widget-output shiny-report-size html-fill-item")
+})

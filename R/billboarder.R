@@ -114,8 +114,14 @@ billboarder <- function(bb_opts = list(), data = NULL, width = NULL, height = NU
 
 #' @importFrom htmltools tags
 billboarder_html <- function(id, style, class, ...) {
+  # the container must not have the class identifying the widget ("billboarder"), otherwise
+  # it is found by htmlwidgets and Shiny as a second instance of the widget (without id);
+  # "shiny-report-size" is only meaningful on the element with the output id
+  widget_classes <- c("billboarder", "shiny-report-size")
+  container_class <- setdiff(strsplit(class %||% "", split = " ")[[1]], c(widget_classes, ""))
+  container_class <- paste(c("billboarder-container", container_class), collapse = " ")
   tags$div(
-    style = style, class = class,
+    style = style, class = container_class,
     style = "position: relative;",
     tags$a(
       id = paste0(id, "-export"),
