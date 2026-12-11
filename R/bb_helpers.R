@@ -299,7 +299,6 @@ bb_categories <- function(bb, categories) {
 #' @export
 #'
 #' @importFrom stats setNames
-#' @importFrom scales rescale
 #'
 #' @examples
 #' # Use first and second variable by default

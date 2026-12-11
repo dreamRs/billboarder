@@ -22,7 +22,6 @@ Imports: htmlwidgets,
     magrittr,
     jsonlite,
     ggplot2,
-    scales,
     shiny,
     rlang
 Suggests: 

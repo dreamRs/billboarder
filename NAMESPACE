@@ -106,7 +106,6 @@ importFrom(rlang,
   as_label,
   eval_tidy
 )
-importFrom(scales,rescale)
 importFrom(shiny,shinyAppDir)
 importFrom(stats,
   density,
