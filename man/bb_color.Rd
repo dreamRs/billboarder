@@ -20,14 +20,12 @@ A `billboard` `htmlwidget` object.
 Color property for a Billboard.js chart
 }
 \examples{
-library("RColorBrewer")
-
 # Scatter
 billboarder() \%>\%
   bb_scatterplot(data = iris, x = "Sepal.Length", y = "Sepal.Width", group = "Species") \%>\%
   bb_axis(x = list(tick = list(fit = FALSE))) \%>\%
   bb_point(r = 8) \%>\%
-  bb_color(palette = brewer.pal(n = 3, name = "Reds"))
+  bb_color(palette = hcl.colors(n = 3, palette = "Reds", rev = TRUE))
 
 # Pie
 stars <- data.frame(
@@ -37,5 +35,5 @@ stars <- data.frame(
 
 billboarder() \%>\%
   bb_piechart(data = stars) \%>\%
-  bb_color(palette = brewer.pal(n = 5, name = "Reds"))
+  bb_color(palette = hcl.colors(n = 5, palette = "Reds", rev = TRUE))
 }

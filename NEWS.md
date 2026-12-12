@@ -1,8 +1,33 @@
-billboarder 0.5.3 (dev)
+billboarder 0.5.3
 ==================
 
-* Update of the billboard.js library to 4.1.5 (see https://github.com/naver/billboard.js/releases).
-* Fix `bb_proxy_xs()`: x values were sent wrapped in an unnamed list, so the chart was never updated. `xs` must now be a named list (or named vector), an error is raised otherwise.
+### Breaking changes
+
+* billboarder now requires R >= 4.1.0.
+* Dates and times are now handled in UTC: charts display dates as in R, whatever the time zone of the browser. In JavaScript functions receiving dates (e.g. to format ticks or tooltip), use UTC methods (`getUTCHours()`, `getUTCMonth()`, ...).
+* Shiny inputs: unselecting a point now updates `input$<outputId>_unselected` (previously `_selected`), `input$<outputId>_click` is triggered at each click, and for time series `x` values and zoom domain are now `Date` or `POSIXct` (previously character strings). Available inputs are documented in `?billboarderOutput`.
+* `bb_proxy_xs()`: `xs` must now be a named list.
+
+### New features
+
+* Update of billboard.js to 4.1.5 and d3-format to 3.1.3.
+* New function `set_d3_locale()` to set the locale used by `d3.format()`, e.g. `set_d3_locale("fr-FR")`.
+* New themes `"minimal"` and `"light"`, inspired by ggplot2: use `set_theme("minimal")` or `set_theme("light")`.
+* `Date` and `POSIXct` can be used in options, e.g. `bb_x_grid(lines = )`, `bb_regions()` or `bb_subchart(init = list(range = ))`, and large time series are faster to draw.
+* Proxy updates sent before a chart is rendered (e.g. in a hidden tab) are now applied once the chart is rendered.
+* `bauge()` now fits its container when resized, and all its options can be updated in Shiny.
+* New article "Time series" on the website. Vignettes "Introduction", "Mapping" and "Options" are now articles on the website (https://dreamrs.github.io/billboarder/).
+
+### Bug fixes
+
+* Proxy: fixed `bb_proxy_xs()`, `bb_proxy_tooltip()`, `bb_load()` with `bb_unload()`, `bb_categories()` with a single category, `bb_barchart()` with `bb_unload()`, `bb_histogram()`, and series types in `bb_linechart()` / `bb_lollipop()`.
+* `bb_add_style()`: styles of several regions or grid lines now only apply to their chart, and styles are removed with the chart.
+* `bb_scatterplot()`: fixed bubble charts without group.
+* `bb_data()` used after `bb_aes()` now references the right x variable.
+* `bb_bar_color_manual()`: categories containing a quote now work.
+* `bb_export()`: the PNG is generated when the link is clicked, and the default filename is valid on Windows.
+* Empty charts: "No data" text is styled correctly, and option `bb.empty.text` is taken into account.
+* `bb_callbacks()` now raises an error when used with a proxy.
 
 
 
@@ -34,18 +59,18 @@ billboarder 0.4.1
 
 * New function `bb_treemapchart()` to draw treemap.
 * Update of the billboard.js library to 3.9.4.
-* Update of the billboard.js library to 3.7.4, see the [release note](https://netil.medium.com/billboard-js-3-7-release-new-treemap-type-support-de9c8e887de1)
+* Update of the billboard.js library to 3.7.4, see the [release notes](https://github.com/naver/billboard.js/releases)
 
 
 
 billboarder 0.4.0
 ==================
 
-* Update of the billboard.js library to 3.6.3, see the [release note](https://netil.medium.com/billboard-js-3-6-release-official-react-wrapper-new-enhancements-2dbf1ffc4d1c)
-* Update of the billboard.js library to 3.5.1, see the [release note](https://netil.medium.com/billboard-js-3-5-release-new-boost-options-7c951e576076)
-* Update of the billboard.js library to 3.4.0, see the [release note](https://netil.medium.com/billboard-js-3-4-release-new-polar-chart-83d604c8706c)
-* Update of the billboard.js library to 3.2.0, see the [release note](https://netil.medium.com/billboard-js-3-2-release-sparkline-tableview-plugins-more-32217ddc869a)
-* Update of the billboard.js library to 3.1.1, see the [release note](https://netil.medium.com/billboard-js-3-1-release-subchart-data-loading-enhancements-e98be5eebdcb)
+* Update of the billboard.js library to 3.6.3, see the [release notes](https://github.com/naver/billboard.js/releases)
+* Update of the billboard.js library to 3.5.1, see the [release notes](https://github.com/naver/billboard.js/releases)
+* Update of the billboard.js library to 3.4.0, see the [release notes](https://github.com/naver/billboard.js/releases)
+* Update of the billboard.js library to 3.2.0, see the [release notes](https://github.com/naver/billboard.js/releases)
+* Update of the billboard.js library to 3.1.1, see the [release notes](https://github.com/naver/billboard.js/releases)
 * Fixed bug with export outside shiny.
 * Fixed a bug in `bb_scatterplot()` when groups have length one.
 
@@ -54,14 +79,14 @@ billboarder 0.4.0
 billboarder 0.3.1
 ==================
 
-* Update of the billboard.js library to 3.0.1, see the [release note](https://netil.medium.com/billboard-js-3-0-release-d3-js-v6-support-new-candlestick-type-9bd74af6a753)
+* Update of the billboard.js library to 3.0.1, see the [release notes](https://github.com/naver/billboard.js/releases)
 
 
 
 billboarder 0.3.0
 ==================
 
-* Update of the billboard.js library to 2.2.2, see the [release note](https://netil.medium.com/billboard-js-2-2-0-release-gauge-enhancements-pie-outerradius-more-407118914fbc)
+* Update of the billboard.js library to 2.2.2, see the [release notes](https://github.com/naver/billboard.js/releases)
 * New theme available: datalab.
 * New function `set_color_palette()` to define default colors used in charts.
 * It's now possible to use `aes()` directly to define mapping of aesthetics.
@@ -72,7 +97,7 @@ billboarder 0.3.0
 billboarder 0.2.9
 ==================
 
-* Update of the billboard.js library to 1.12.8, see the [release note](https://netil.medium.com/billboard-js-692f4db55b0b).
+* Update of the billboard.js library to 1.12.8, see the [release notes](https://github.com/naver/billboard.js/releases).
 * `bb_labs()` lower part of caption was cut and added argument `caption_href` to add a link.
 
 
@@ -80,7 +105,7 @@ billboarder 0.2.9
 billboarder 0.2.8
 ==================
 
-* Update of the billboard.js library to 1.11.1, see the [release note](https://netil.medium.com/billboard-js-1-11-0-release-lazy-render-new-textoverlap-plugin-more-831e33efcbe5).
+* Update of the billboard.js library to 1.11.1, see the [release notes](https://github.com/naver/billboard.js/releases).
 * `bb_export()` : new function to export chart to PNG in Shiny applications with proxy or by adding a "download" button on the chart.
 * `bb_linechart()` have two new arguments: `dasharray` (use dash in lines) and `width` to control lines size.
 * New vignette to describe lines options, use `vignette("lines-options", package = "billboarder")` to display it.
@@ -90,8 +115,8 @@ billboarder 0.2.8
 billboarder 0.2.7
 ==================
 
-* Upgrade billboard library to 1.10.0, see the [release note](https://netil.medium.com/billboard-js-1-10-release-bubble-dimension-axis-culling-more-132d343a46cc)
-* Upgrade billboard library to 1.9.0, see the [release note](https://netil.medium.com/billboard-js-1-9-release-introducing-plugins-more-636ada3a7881)
+* Upgrade billboard library to 1.10.0, see the [release notes](https://github.com/naver/billboard.js/releases)
+* Upgrade billboard library to 1.9.0, see the [release notes](https://github.com/naver/billboard.js/releases)
 
 ## Breaking changes
 
@@ -102,14 +127,14 @@ billboarder 0.2.7
 billboarder 0.2.6
 ==================
 
-* Upgrade billboard library to 1.8.0 (color on over, linear gradient for area charts, multiline text labels, bar width), see the [release note](https://netil.medium.com/billboard-js-1-8-0-released-today-3ed432f2d9d4)
+* Upgrade billboard library to 1.8.0 (color on over, linear gradient for area charts, multiline text labels, bar width), see the [release notes](https://github.com/naver/billboard.js/releases)
 * New function *bauge* : a gauge that automatically updates itself in Shiny apps.
 
 
 billboarder 0.2.5
 ==================
 
-* Upgrade billboard library to 1.7.0 (new theme, multiple axes, normalized staking data), see the [release note](https://netil.medium.com/billboard-js-1-7-0-release-4944a2eb59fe)
+* Upgrade billboard library to 1.7.0 (new theme, multiple axes, normalized staking data), see the [release notes](https://github.com/naver/billboard.js/releases)
 
 
 

@@ -7,7 +7,9 @@
 
 0 errors | 0 warnings | 0 note
 
-Updated JavaScript dependencies.
+This release updates billboard.js to 4.1.5 and d3-format to 3.1.3,
+rewrites the JavaScript binding of the widget and fixes several bugs (see NEWS.md).
+
 Thanks,
 
 Victor

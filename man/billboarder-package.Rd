@@ -7,7 +7,7 @@
 billboard.js javascript chart library}
 \description{
 This package allow you to use billboard.js (\url{https://naver.github.io/billboard.js/}),
-a re-usable easy interface JavaScript chart library, based on D3 v4+.
+a re-usable easy interface JavaScript chart library, based on D3.js.
 }
 \seealso{
 Useful links:

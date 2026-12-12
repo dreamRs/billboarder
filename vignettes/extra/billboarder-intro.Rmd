@@ -22,7 +22,7 @@ library("billboarder")
 
 
 This package allow you to use [billboard.js](https://naver.github.io/billboard.js/),
-a re-usable easy interface JavaScript chart library, based on D3 v4+.
+a re-usable easy interface JavaScript chart library, based on D3.js.
 
 Supported chart types:
 
@@ -68,7 +68,7 @@ billboarder() %>%
 ```
 
 
-Second option is to define a mapping of your variable with function `bbaes` (for more example of mapping, see vignette *billboarder-mapping*).
+Second option is to define a mapping of your variable with function `bbaes` (for more example of mapping, see article [Mapping - map variables to the chart](billboarder-mapping.html)).
 
 ```{r}
 billboarder() %>% 

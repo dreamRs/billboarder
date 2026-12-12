@@ -21,8 +21,6 @@ A `billboard` `htmlwidget` object.
 Set colors for each datas
 }
 \examples{
-library("RColorBrewer")
-
 # Scatter
 billboarder() \%>\%
   bb_scatterplot(
@@ -45,7 +43,7 @@ stars <- data.frame(
               "shinyWidgets", "visNetwork"),
   stars = c(9, 177, 43, 44, 169)
 )
-cols <- brewer.pal(n = 5, name = "Dark2")
+cols <- palette.colors(n = 5, palette = "Dark 2")
 
 billboarder() \%>\%
   bb_piechart(data = stars) \%>\%

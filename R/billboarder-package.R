@@ -2,7 +2,7 @@
 #' billboard.js javascript chart library
 #' 
 #' This package allow you to use billboard.js (\url{https://naver.github.io/billboard.js/}),
-#' a re-usable easy interface JavaScript chart library, based on D3 v4+.
+#' a re-usable easy interface JavaScript chart library, based on D3.js.
 #' 
 #' @name billboarder-package
 #' @author Victor Perrier (@@dreamRs_fr)
