@@ -6,7 +6,7 @@
 
 This package allow you to use
 [billboard.js](https://naver.github.io/billboard.js/), a re-usable easy
-interface JavaScript chart library, based on D3 v4+.
+interface JavaScript chart library, based on D3.js.
 
 A **proxy** method is implemented to smoothly update charts in shiny
 applications, see below for details.

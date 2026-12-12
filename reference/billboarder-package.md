@@ -2,7 +2,7 @@
 
 This package allow you to use billboard.js
 (<https://naver.github.io/billboard.js/>), a re-usable easy interface
-JavaScript chart library, based on D3 v4+.
+JavaScript chart library, based on D3.js.
 
 ## See also
 

@@ -1,14 +1,82 @@
 # Changelog
 
-## billboarder 0.5.3 (dev)
+## billboarder 0.5.3
 
-- Update of the billboard.js library to 4.1.5 (see
-  <https://github.com/naver/billboard.js/releases>).
-- Fix
-  [`bb_proxy_xs()`](https://dreamrs.github.io/billboarder/reference/bb_proxy_xs.md):
-  x values were sent wrapped in an unnamed list, so the chart was never
-  updated. `xs` must now be a named list (or named vector), an error is
-  raised otherwise.
+#### Breaking changes
+
+- billboarder now requires R \>= 4.1.0.
+- Dates and times are now handled in UTC: charts display dates as in R,
+  whatever the time zone of the browser. In JavaScript functions
+  receiving dates (e.g. to format ticks or tooltip), use UTC methods
+  (`getUTCHours()`, `getUTCMonth()`, …).
+- Shiny inputs: unselecting a point now updates
+  `input$<outputId>_unselected` (previously `_selected`),
+  `input$<outputId>_click` is triggered at each click, and for time
+  series `x` values and zoom domain are now `Date` or `POSIXct`
+  (previously character strings). Available inputs are documented in
+  [`?billboarderOutput`](https://dreamrs.github.io/billboarder/reference/billboarder-shiny.md).
+- [`bb_proxy_xs()`](https://dreamrs.github.io/billboarder/reference/bb_proxy_xs.md):
+  `xs` must now be a named list.
+
+#### New features
+
+- Update of billboard.js to 4.1.5 and d3-format to 3.1.3.
+- New function
+  [`set_d3_locale()`](https://dreamrs.github.io/billboarder/reference/set_d3_locale.md)
+  to set the locale used by `d3.format()`,
+  e.g. `set_d3_locale("fr-FR")`.
+- New themes `"minimal"` and `"light"`, inspired by ggplot2: use
+  `set_theme("minimal")` or `set_theme("light")`.
+- `Date` and `POSIXct` can be used in options,
+  e.g. `bb_x_grid(lines = )`,
+  [`bb_regions()`](https://dreamrs.github.io/billboarder/reference/bb_regions.md)
+  or `bb_subchart(init = list(range = ))`, and large time series are
+  faster to draw.
+- Proxy updates sent before a chart is rendered (e.g. in a hidden tab)
+  are now applied once the chart is rendered.
+- [`bauge()`](https://dreamrs.github.io/billboarder/reference/bauge.md)
+  now fits its container when resized, and all its options can be
+  updated in Shiny.
+- New article “Time series” on the website. Vignettes “Introduction”,
+  “Mapping” and “Options” are now articles on the website
+  (<https://dreamrs.github.io/billboarder/>).
+
+#### Bug fixes
+
+- Proxy: fixed
+  [`bb_proxy_xs()`](https://dreamrs.github.io/billboarder/reference/bb_proxy_xs.md),
+  [`bb_proxy_tooltip()`](https://dreamrs.github.io/billboarder/reference/bb_proxy_tooltip.md),
+  [`bb_load()`](https://dreamrs.github.io/billboarder/reference/bb_load.md)
+  with
+  [`bb_unload()`](https://dreamrs.github.io/billboarder/reference/bb_unload.md),
+  [`bb_categories()`](https://dreamrs.github.io/billboarder/reference/bb_categories.md)
+  with a single category,
+  [`bb_barchart()`](https://dreamrs.github.io/billboarder/reference/bb_barchart.md)
+  with
+  [`bb_unload()`](https://dreamrs.github.io/billboarder/reference/bb_unload.md),
+  [`bb_histogram()`](https://dreamrs.github.io/billboarder/reference/bb_histogram.md),
+  and series types in
+  [`bb_linechart()`](https://dreamrs.github.io/billboarder/reference/bb_linechart.md)
+  /
+  [`bb_lollipop()`](https://dreamrs.github.io/billboarder/reference/bb_lollipop.md).
+- [`bb_add_style()`](https://dreamrs.github.io/billboarder/reference/bb_add_style.md):
+  styles of several regions or grid lines now only apply to their chart,
+  and styles are removed with the chart.
+- [`bb_scatterplot()`](https://dreamrs.github.io/billboarder/reference/bb_scatterplot.md):
+  fixed bubble charts without group.
+- [`bb_data()`](https://dreamrs.github.io/billboarder/reference/bb_data.md)
+  used after
+  [`bb_aes()`](https://dreamrs.github.io/billboarder/reference/billboard-aes.md)
+  now references the right x variable.
+- [`bb_bar_color_manual()`](https://dreamrs.github.io/billboarder/reference/bb_bar_color_manual.md):
+  categories containing a quote now work.
+- [`bb_export()`](https://dreamrs.github.io/billboarder/reference/bb_export.md):
+  the PNG is generated when the link is clicked, and the default
+  filename is valid on Windows.
+- Empty charts: “No data” text is styled correctly, and option
+  `bb.empty.text` is taken into account.
+- [`bb_callbacks()`](https://dreamrs.github.io/billboarder/reference/bb_callbacks.md)
+  now raises an error when used with a proxy.
 
 ## billboarder 0.5.2
 
@@ -44,22 +112,22 @@ CRAN release: 2023-09-29
   to draw treemap.
 - Update of the billboard.js library to 3.9.4.
 - Update of the billboard.js library to 3.7.4, see the [release
-  note](https://netil.medium.com/billboard-js-3-7-release-new-treemap-type-support-de9c8e887de1)
+  notes](https://github.com/naver/billboard.js/releases)
 
 ## billboarder 0.4.0
 
 CRAN release: 2023-01-08
 
 - Update of the billboard.js library to 3.6.3, see the [release
-  note](https://netil.medium.com/billboard-js-3-6-release-official-react-wrapper-new-enhancements-2dbf1ffc4d1c)
+  notes](https://github.com/naver/billboard.js/releases)
 - Update of the billboard.js library to 3.5.1, see the [release
-  note](https://netil.medium.com/billboard-js-3-5-release-new-boost-options-7c951e576076)
+  notes](https://github.com/naver/billboard.js/releases)
 - Update of the billboard.js library to 3.4.0, see the [release
-  note](https://netil.medium.com/billboard-js-3-4-release-new-polar-chart-83d604c8706c)
+  notes](https://github.com/naver/billboard.js/releases)
 - Update of the billboard.js library to 3.2.0, see the [release
-  note](https://netil.medium.com/billboard-js-3-2-release-sparkline-tableview-plugins-more-32217ddc869a)
+  notes](https://github.com/naver/billboard.js/releases)
 - Update of the billboard.js library to 3.1.1, see the [release
-  note](https://netil.medium.com/billboard-js-3-1-release-subchart-data-loading-enhancements-e98be5eebdcb)
+  notes](https://github.com/naver/billboard.js/releases)
 - Fixed bug with export outside shiny.
 - Fixed a bug in
   [`bb_scatterplot()`](https://dreamrs.github.io/billboarder/reference/bb_scatterplot.md)
@@ -70,14 +138,14 @@ CRAN release: 2023-01-08
 CRAN release: 2021-03-27
 
 - Update of the billboard.js library to 3.0.1, see the [release
-  note](https://netil.medium.com/billboard-js-3-0-release-d3-js-v6-support-new-candlestick-type-9bd74af6a753)
+  notes](https://github.com/naver/billboard.js/releases)
 
 ## billboarder 0.3.0
 
 CRAN release: 2021-02-11
 
 - Update of the billboard.js library to 2.2.2, see the [release
-  note](https://netil.medium.com/billboard-js-2-2-0-release-gauge-enhancements-pie-outerradius-more-407118914fbc)
+  notes](https://github.com/naver/billboard.js/releases)
 - New theme available: datalab.
 - New function
   [`set_color_palette()`](https://dreamrs.github.io/billboarder/reference/billboard-theme.md)
@@ -91,7 +159,7 @@ CRAN release: 2021-02-11
 ## billboarder 0.2.9
 
 - Update of the billboard.js library to 1.12.8, see the [release
-  note](https://netil.medium.com/billboard-js-692f4db55b0b).
+  notes](https://github.com/naver/billboard.js/releases).
 - [`bb_labs()`](https://dreamrs.github.io/billboarder/reference/bb_labs.md)
   lower part of caption was cut and added argument `caption_href` to add
   a link.
@@ -101,7 +169,7 @@ CRAN release: 2021-02-11
 CRAN release: 2020-01-09
 
 - Update of the billboard.js library to 1.11.1, see the [release
-  note](https://netil.medium.com/billboard-js-1-11-0-release-lazy-render-new-textoverlap-plugin-more-831e33efcbe5).
+  notes](https://github.com/naver/billboard.js/releases).
 - [`bb_export()`](https://dreamrs.github.io/billboarder/reference/bb_export.md)
   : new function to export chart to PNG in Shiny applications with proxy
   or by adding a “download” button on the chart.
@@ -116,9 +184,9 @@ CRAN release: 2020-01-09
 CRAN release: 2019-08-21
 
 - Upgrade billboard library to 1.10.0, see the [release
-  note](https://netil.medium.com/billboard-js-1-10-release-bubble-dimension-axis-culling-more-132d343a46cc)
+  notes](https://github.com/naver/billboard.js/releases)
 - Upgrade billboard library to 1.9.0, see the [release
-  note](https://netil.medium.com/billboard-js-1-9-release-introducing-plugins-more-636ada3a7881)
+  notes](https://github.com/naver/billboard.js/releases)
 
 ### Breaking changes
 
@@ -131,7 +199,7 @@ CRAN release: 2019-05-07
 
 - Upgrade billboard library to 1.8.0 (color on over, linear gradient for
   area charts, multiline text labels, bar width), see the [release
-  note](https://netil.medium.com/billboard-js-1-8-0-released-today-3ed432f2d9d4)
+  notes](https://github.com/naver/billboard.js/releases)
 - New function *bauge* : a gauge that automatically updates itself in
   Shiny apps.
 
@@ -141,7 +209,7 @@ CRAN release: 2019-01-03
 
 - Upgrade billboard library to 1.7.0 (new theme, multiple axes,
   normalized staking data), see the [release
-  note](https://netil.medium.com/billboard-js-1-7-0-release-4944a2eb59fe)
+  notes](https://github.com/naver/billboard.js/releases)
 
 ## billboarder 0.2.4
 

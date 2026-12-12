@@ -2,14 +2,14 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  billboarder-intro: billboarder-intro.html
-  billboarder-mapping: billboarder-mapping.html
-  billboarder-options: billboarder-options.html
+  extra/billboarder-intro: extra/billboarder-intro.html
+  extra/billboarder-mapping: extra/billboarder-mapping.html
+  extra/billboarder-options: extra/billboarder-options.html
   billboarder: billboarder.html
   extra/lines-options: extra/lines-options.html
   extra/linked-tooltip: extra/linked-tooltip.html
   extra/timeseries: extra/timeseries.html
-last_built: 2026-12-12T13:16Z
+last_built: 2026-12-12T17:17Z
 urls:
   reference: https://dreamrs.github.io/billboarder/reference
   article: https://dreamrs.github.io/billboarder/articles

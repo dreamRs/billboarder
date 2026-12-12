@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">billboarder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2.9100</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -19,9 +19,9 @@
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/billboarder-intro.html">Introduction - basic use</a></li>
-    <li><a class="dropdown-item" href="../articles/billboarder-mapping.html">Mapping - map variables to the chart</a></li>
-    <li><a class="dropdown-item" href="../articles/billboarder-options.html">Options - styling charts</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/extra/billboarder-intro.html">Introduction - basic use</a></li>
+    <li><a class="dropdown-item" href="../articles/extra/billboarder-mapping.html">Mapping - map variables to the chart</a></li>
+    <li><a class="dropdown-item" href="../articles/extra/billboarder-options.html">Options - styling charts</a></li>
     <li><a class="dropdown-item" href="../articles/extra/lines-options.html">Lines options</a></li>
     <li><a class="dropdown-item" href="../articles/extra/linked-tooltip.html">Linked tooltip</a></li>
     <li><a class="dropdown-item" href="../articles/extra/timeseries.html">Time series</a></li>
@@ -43,10 +43,45 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.5.3" id="billboarder-053-dev">billboarder 0.5.3 (dev)<a class="anchor" aria-label="anchor" href="#billboarder-053-dev"></a></h2>
-<ul><li>Update of the billboard.js library to 4.1.5 (see <a href="https://github.com/naver/billboard.js/releases" class="external-link uri">https://github.com/naver/billboard.js/releases</a>).</li>
-<li>Fix <code><a href="../reference/bb_proxy_xs.html">bb_proxy_xs()</a></code>: x values were sent wrapped in an unnamed list, so the chart was never updated. <code>xs</code> must now be a named list (or named vector), an error is raised otherwise.</li>
+<h2 class="pkg-version" data-toc-text="0.5.3" id="billboarder-053">billboarder 0.5.3<a class="anchor" aria-label="anchor" href="#billboarder-053"></a></h2>
+<div class="section level4">
+<h4 id="breaking-changes-0-5-3">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-5-3"></a></h4>
+<ul><li>billboarder now requires R &gt;= 4.1.0.</li>
+<li>Dates and times are now handled in UTC: charts display dates as in R, whatever the time zone of the browser. In JavaScript functions receiving dates (e.g. to format ticks or tooltip), use UTC methods (<code>getUTCHours()</code>, <code>getUTCMonth()</code>, …).</li>
+<li>Shiny inputs: unselecting a point now updates <code>input$&lt;outputId&gt;_unselected</code> (previously <code>_selected</code>), <code>input$&lt;outputId&gt;_click</code> is triggered at each click, and for time series <code>x</code> values and zoom domain are now <code>Date</code> or <code>POSIXct</code> (previously character strings). Available inputs are documented in <code><a href="../reference/billboarder-shiny.html">?billboarderOutput</a></code>.</li>
+<li>
+<code><a href="../reference/bb_proxy_xs.html">bb_proxy_xs()</a></code>: <code>xs</code> must now be a named list.</li>
 </ul></div>
+<div class="section level4">
+<h4 id="new-features-0-5-3">New features<a class="anchor" aria-label="anchor" href="#new-features-0-5-3"></a></h4>
+<ul><li>Update of billboard.js to 4.1.5 and d3-format to 3.1.3.</li>
+<li>New function <code><a href="../reference/set_d3_locale.html">set_d3_locale()</a></code> to set the locale used by <code>d3.format()</code>, e.g. <code>set_d3_locale("fr-FR")</code>.</li>
+<li>New themes <code>"minimal"</code> and <code>"light"</code>, inspired by ggplot2: use <code>set_theme("minimal")</code> or <code>set_theme("light")</code>.</li>
+<li>
+<code>Date</code> and <code>POSIXct</code> can be used in options, e.g. <code>bb_x_grid(lines = )</code>, <code><a href="../reference/bb_regions.html">bb_regions()</a></code> or <code>bb_subchart(init = list(range = ))</code>, and large time series are faster to draw.</li>
+<li>Proxy updates sent before a chart is rendered (e.g. in a hidden tab) are now applied once the chart is rendered.</li>
+<li>
+<code><a href="../reference/bauge.html">bauge()</a></code> now fits its container when resized, and all its options can be updated in Shiny.</li>
+<li>New article “Time series” on the website. Vignettes “Introduction”, “Mapping” and “Options” are now articles on the website (<a href="https://dreamrs.github.io/billboarder/" class="uri">https://dreamrs.github.io/billboarder/</a>).</li>
+</ul></div>
+<div class="section level4">
+<h4 id="bug-fixes-0-5-3">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-5-3"></a></h4>
+<ul><li>Proxy: fixed <code><a href="../reference/bb_proxy_xs.html">bb_proxy_xs()</a></code>, <code><a href="../reference/bb_proxy_tooltip.html">bb_proxy_tooltip()</a></code>, <code><a href="../reference/bb_load.html">bb_load()</a></code> with <code><a href="../reference/bb_unload.html">bb_unload()</a></code>, <code><a href="../reference/bb_categories.html">bb_categories()</a></code> with a single category, <code><a href="../reference/bb_barchart.html">bb_barchart()</a></code> with <code><a href="../reference/bb_unload.html">bb_unload()</a></code>, <code><a href="../reference/bb_histogram.html">bb_histogram()</a></code>, and series types in <code><a href="../reference/bb_linechart.html">bb_linechart()</a></code> / <code><a href="../reference/bb_lollipop.html">bb_lollipop()</a></code>.</li>
+<li>
+<code><a href="../reference/bb_add_style.html">bb_add_style()</a></code>: styles of several regions or grid lines now only apply to their chart, and styles are removed with the chart.</li>
+<li>
+<code><a href="../reference/bb_scatterplot.html">bb_scatterplot()</a></code>: fixed bubble charts without group.</li>
+<li>
+<code><a href="../reference/bb_data.html">bb_data()</a></code> used after <code><a href="../reference/billboard-aes.html">bb_aes()</a></code> now references the right x variable.</li>
+<li>
+<code><a href="../reference/bb_bar_color_manual.html">bb_bar_color_manual()</a></code>: categories containing a quote now work.</li>
+<li>
+<code><a href="../reference/bb_export.html">bb_export()</a></code>: the PNG is generated when the link is clicked, and the default filename is valid on Windows.</li>
+<li>Empty charts: “No data” text is styled correctly, and option <code>bb.empty.text</code> is taken into account.</li>
+<li>
+<code><a href="../reference/bb_callbacks.html">bb_callbacks()</a></code> now raises an error when used with a proxy.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.5.2" id="billboarder-052">billboarder 0.5.2<a class="anchor" aria-label="anchor" href="#billboarder-052"></a></h2><p class="text-muted">CRAN release: 2026-09-23</p>
 <ul><li>Update of the billboard.js library to 4.1.0 (see <a href="https://github.com/naver/billboard.js/releases" class="external-link uri">https://github.com/naver/billboard.js/releases</a>).</li>
@@ -66,32 +101,32 @@
 <h2 class="pkg-version" data-toc-text="0.4.1" id="billboarder-041">billboarder 0.4.1<a class="anchor" aria-label="anchor" href="#billboarder-041"></a></h2><p class="text-muted">CRAN release: 2023-09-29</p>
 <ul><li>New function <code><a href="../reference/bb_treemapchart.html">bb_treemapchart()</a></code> to draw treemap.</li>
 <li>Update of the billboard.js library to 3.9.4.</li>
-<li>Update of the billboard.js library to 3.7.4, see the <a href="https://netil.medium.com/billboard-js-3-7-release-new-treemap-type-support-de9c8e887de1" class="external-link">release note</a>
+<li>Update of the billboard.js library to 3.7.4, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.0" id="billboarder-040">billboarder 0.4.0<a class="anchor" aria-label="anchor" href="#billboarder-040"></a></h2><p class="text-muted">CRAN release: 2023-01-08</p>
-<ul><li>Update of the billboard.js library to 3.6.3, see the <a href="https://netil.medium.com/billboard-js-3-6-release-official-react-wrapper-new-enhancements-2dbf1ffc4d1c" class="external-link">release note</a>
+<ul><li>Update of the billboard.js library to 3.6.3, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
-<li>Update of the billboard.js library to 3.5.1, see the <a href="https://netil.medium.com/billboard-js-3-5-release-new-boost-options-7c951e576076" class="external-link">release note</a>
+<li>Update of the billboard.js library to 3.5.1, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
-<li>Update of the billboard.js library to 3.4.0, see the <a href="https://netil.medium.com/billboard-js-3-4-release-new-polar-chart-83d604c8706c" class="external-link">release note</a>
+<li>Update of the billboard.js library to 3.4.0, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
-<li>Update of the billboard.js library to 3.2.0, see the <a href="https://netil.medium.com/billboard-js-3-2-release-sparkline-tableview-plugins-more-32217ddc869a" class="external-link">release note</a>
+<li>Update of the billboard.js library to 3.2.0, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
-<li>Update of the billboard.js library to 3.1.1, see the <a href="https://netil.medium.com/billboard-js-3-1-release-subchart-data-loading-enhancements-e98be5eebdcb" class="external-link">release note</a>
+<li>Update of the billboard.js library to 3.1.1, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
 <li>Fixed bug with export outside shiny.</li>
 <li>Fixed a bug in <code><a href="../reference/bb_scatterplot.html">bb_scatterplot()</a></code> when groups have length one.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.1" id="billboarder-031">billboarder 0.3.1<a class="anchor" aria-label="anchor" href="#billboarder-031"></a></h2><p class="text-muted">CRAN release: 2021-03-27</p>
-<ul><li>Update of the billboard.js library to 3.0.1, see the <a href="https://netil.medium.com/billboard-js-3-0-release-d3-js-v6-support-new-candlestick-type-9bd74af6a753" class="external-link">release note</a>
+<ul><li>Update of the billboard.js library to 3.0.1, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="billboarder-030">billboarder 0.3.0<a class="anchor" aria-label="anchor" href="#billboarder-030"></a></h2><p class="text-muted">CRAN release: 2021-02-11</p>
-<ul><li>Update of the billboard.js library to 2.2.2, see the <a href="https://netil.medium.com/billboard-js-2-2-0-release-gauge-enhancements-pie-outerradius-more-407118914fbc" class="external-link">release note</a>
+<ul><li>Update of the billboard.js library to 2.2.2, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
 <li>New theme available: datalab.</li>
 <li>New function <code><a href="../reference/billboard-theme.html">set_color_palette()</a></code> to define default colors used in charts.</li>
@@ -100,13 +135,13 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.9" id="billboarder-029">billboarder 0.2.9<a class="anchor" aria-label="anchor" href="#billboarder-029"></a></h2>
-<ul><li>Update of the billboard.js library to 1.12.8, see the <a href="https://netil.medium.com/billboard-js-692f4db55b0b" class="external-link">release note</a>.</li>
+<ul><li>Update of the billboard.js library to 1.12.8, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>.</li>
 <li>
 <code><a href="../reference/bb_labs.html">bb_labs()</a></code> lower part of caption was cut and added argument <code>caption_href</code> to add a link.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.8" id="billboarder-028">billboarder 0.2.8<a class="anchor" aria-label="anchor" href="#billboarder-028"></a></h2><p class="text-muted">CRAN release: 2020-01-09</p>
-<ul><li>Update of the billboard.js library to 1.11.1, see the <a href="https://netil.medium.com/billboard-js-1-11-0-release-lazy-render-new-textoverlap-plugin-more-831e33efcbe5" class="external-link">release note</a>.</li>
+<ul><li>Update of the billboard.js library to 1.11.1, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>.</li>
 <li>
 <code><a href="../reference/bb_export.html">bb_export()</a></code> : new function to export chart to PNG in Shiny applications with proxy or by adding a “download” button on the chart.</li>
 <li>
@@ -115,9 +150,9 @@
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.7" id="billboarder-027">billboarder 0.2.7<a class="anchor" aria-label="anchor" href="#billboarder-027"></a></h2><p class="text-muted">CRAN release: 2019-08-21</p>
-<ul><li>Upgrade billboard library to 1.10.0, see the <a href="https://netil.medium.com/billboard-js-1-10-release-bubble-dimension-axis-culling-more-132d343a46cc" class="external-link">release note</a>
+<ul><li>Upgrade billboard library to 1.10.0, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
-<li>Upgrade billboard library to 1.9.0, see the <a href="https://netil.medium.com/billboard-js-1-9-release-introducing-plugins-more-636ada3a7881" class="external-link">release note</a>
+<li>Upgrade billboard library to 1.9.0, see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
 </ul><div class="section level3">
 <h3 id="breaking-changes-0-2-7">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-0-2-7"></a></h3>
@@ -126,13 +161,13 @@
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.6" id="billboarder-026">billboarder 0.2.6<a class="anchor" aria-label="anchor" href="#billboarder-026"></a></h2><p class="text-muted">CRAN release: 2019-05-07</p>
-<ul><li>Upgrade billboard library to 1.8.0 (color on over, linear gradient for area charts, multiline text labels, bar width), see the <a href="https://netil.medium.com/billboard-js-1-8-0-released-today-3ed432f2d9d4" class="external-link">release note</a>
+<ul><li>Upgrade billboard library to 1.8.0 (color on over, linear gradient for area charts, multiline text labels, bar width), see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
 <li>New function <em>bauge</em> : a gauge that automatically updates itself in Shiny apps.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.5" id="billboarder-025">billboarder 0.2.5<a class="anchor" aria-label="anchor" href="#billboarder-025"></a></h2><p class="text-muted">CRAN release: 2019-01-03</p>
-<ul><li>Upgrade billboard library to 1.7.0 (new theme, multiple axes, normalized staking data), see the <a href="https://netil.medium.com/billboard-js-1-7-0-release-4944a2eb59fe" class="external-link">release note</a>
+<ul><li>Upgrade billboard library to 1.7.0 (new theme, multiple axes, normalized staking data), see the <a href="https://github.com/naver/billboard.js/releases" class="external-link">release notes</a>
 </li>
 </ul></div>
     <div class="section level2">
