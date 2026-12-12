@@ -76,6 +76,9 @@ the id of the chart:
 - `input$<outputId>_zoom`: domain of the x-axis after zoom (with
   `bb_zoom(enabled = TRUE)`).
 
+For time series, `x` values and the zoom domain are `Date` or `POSIXct`
+(in the time zone of the data), as the variable used for the x-axis.
+
 ## See also
 
 [`proxy_example`](https://dreamrs.github.io/billboarder/reference/proxy_example.md)

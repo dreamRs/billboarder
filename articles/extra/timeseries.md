@@ -202,7 +202,9 @@ billboarder(height = "300px") %>%
 
 The format can also be a JavaScript function, which receives a
 JavaScript `Date`, for example to display the year in January and the
-number of the month otherwise:
+number of the month otherwise. Dates are displayed as in R whatever the
+time zone of the browser: in JavaScript, they are in UTC, so use the
+`getUTC*()` methods (`getUTCMonth()`, `getUTCHours()`, …):
 
 ``` r
 
@@ -213,7 +215,7 @@ billboarder(height = "300px") %>%
       fit = FALSE,
       count = 12,
       format = htmlwidgets::JS(
-        "function(x) { return x.getMonth() === 0 ? x.getFullYear() : x.getMonth() + 1; }"
+        "function(x) { return x.getUTCMonth() === 0 ? x.getUTCFullYear() : x.getUTCMonth() + 1; }"
       )
     )
   )
@@ -506,12 +508,9 @@ billboarder(height = "300px") %>%
 [`bb_subchart()`](https://dreamrs.github.io/billboarder/reference/bb_subchart.md)
 adds a small chart under the main one, on which a period can be selected
 (the range selector). The period initially selected is set with
-`init = list(range = ...)`, values must be timestamps in milliseconds (a
-`Date` passed as is doesn’t work):
+`init = list(range = ...)`:
 
 ``` r
-
-to_ms <- function(x) as.numeric(as.POSIXct(x)) * 1000
 
 billboarder(height = "350px") %>%
   bb_linechart(data = equilibre_mensuel[, c("date", "consommation", "production")]) %>%
@@ -519,14 +518,14 @@ billboarder(height = "350px") %>%
     show = TRUE,
     size = list(height = 40),
     showHandle = TRUE,
-    init = list(range = to_ms(c("2014-01-01", "2016-12-31")))
+    init = list(range = as.Date(c("2014-01-01", "2016-12-31")))
   ) %>%
   bb_x_axis(tick = list(format = "%Y-%m", fit = FALSE))
 ```
 
 In Shiny, when zoom is enabled, the domain of the x-axis after a zoom is
-available in `input$<outputId>_zoom` (unless you set your own `onzoom`
-callback).
+available in `input$<outputId>_zoom` as `Date` or `POSIXct` (unless you
+set your own `onzoom` callback).
 
 ## Synchronizing charts
 

@@ -9,7 +9,7 @@ applications and interactive Rmd documents."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">billboarder</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.2.9100</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -119,7 +119,9 @@ is the id of the chart:</p><ul><li><p><code>input$&lt;outputId&gt;_click</code>:
 <li><p><code>input$&lt;outputId&gt;_unselected</code>: last data point unselected.</p></li>
 <li><p><code>input$&lt;outputId&gt;_zoom</code>: domain of the x-axis after zoom
   (with <code>bb_zoom(enabled = TRUE)</code>).</p></li>
-</ul></div>
+</ul><p>For time series, <code>x</code> values and the zoom domain are <code>Date</code> or <code>POSIXct</code>
+(in the time zone of the data), as the variable used for the x-axis.</p>
+    </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="proxy_example.html">proxy_example</a></code></p></div>
