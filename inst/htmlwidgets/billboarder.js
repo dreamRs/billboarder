@@ -115,36 +115,67 @@ HTMLWidgets.widget({
       }
     }
 
+    // Dates are sent to Shiny as numbers (clock time in milliseconds, see R/time.R),
+    // with type and time zone of x variable to restore them in R
+    let timeInfo = null;
+
+    function dateToNumber(d) {
+      return d instanceof Date ? d.getTime() : d;
+    }
+
+    function timeDatum(d) {
+      if (!timeInfo || !d || !(d.x instanceof Date)) {
+        return d;
+      }
+      const datum = Object.assign({}, d);
+      datum.x = dateToNumber(d.x);
+      datum.time = timeInfo;
+      return datum;
+    }
+
+    // input name with its type when it contains dates, for the input handler in R
+    function timeInputName(name, value) {
+      return value && value.time ? name + ":billboarder.time" : name;
+    }
+
+    function shinySetTimeInput(name, value, priority) {
+      shinySetInput(timeInputName(name, value), value, priority);
+    }
+
     function attachDefaultShinyCallbacks(opts) {
       opts.data = opts.data || {};
 
       if (typeof opts.data.onclick === "undefined") {
         opts.data.onclick = function(d) {
-          shinySetInput(el.id + "_click", addCategoryToDatum(this, d), "event");
+          shinySetTimeInput(el.id + "_click", addCategoryToDatum(this, timeDatum(d)), "event");
         };
       }
 
       if (typeof opts.data.onover === "undefined") {
         opts.data.onover = function(d) {
-          shinySetInput(el.id + "_over", addCategoryToDatum(this, d));
+          shinySetTimeInput(el.id + "_over", addCategoryToDatum(this, timeDatum(d)));
         };
       }
 
       if (typeof opts.data.onselected === "undefined") {
         opts.data.onselected = function(d) {
-          shinySetInput(el.id + "_selected", d);
+          shinySetTimeInput(el.id + "_selected", timeDatum(d));
         };
       }
 
       if (typeof opts.data.onunselected === "undefined") {
         opts.data.onunselected = function(d) {
-          shinySetInput(el.id + "_unselected", d);
+          shinySetTimeInput(el.id + "_unselected", timeDatum(d));
         };
       }
 
       if (opts.zoom && typeof opts.zoom.onzoom === "undefined") {
         opts.zoom.onzoom = function(domain) {
-          shinySetInput(el.id + "_zoom", domain);
+          if (timeInfo && Array.isArray(domain)) {
+            shinySetTimeInput(el.id + "_zoom", { values: domain.map(dateToNumber), time: timeInfo });
+          } else {
+            shinySetInput(el.id + "_zoom", domain);
+          }
         };
       }
     }
@@ -267,6 +298,7 @@ HTMLWidgets.widget({
     return {
       renderValue: function(x) {
         bb_opts = resolveOptions(x);
+        timeInfo = x.time || null;
 
         bb_opts = bb_opts || {};
         bb_opts.data = bb_opts.data || {};

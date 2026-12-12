@@ -59,6 +59,8 @@ is the id of the chart:
  \item \code{input$<outputId>_zoom}: domain of the x-axis after zoom
   (with \code{bb_zoom(enabled = TRUE)}).
 }
+For time series, \code{x} values and the zoom domain are \code{Date} or \code{POSIXct}
+(in the time zone of the data), as the variable used for the x-axis.
 }
 
 \examples{

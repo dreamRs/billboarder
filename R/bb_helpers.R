@@ -844,13 +844,8 @@ bb_linechart <- function(bb, data, mapping = NULL, type = "line",
         bb <- bb_data(bb, xFormat = "%Y-%m-%d %H:%M:%S")
       }
     }
-    if (inherits(x = data[[1]], what = c("POSIXct"))) {
-      data[[1]] <- format(data[[1]], format = "%Y-%m-%d %H:%M:%S")
-    } else if (inherits(x = data[[1]], what = c("Date"))) {
-      data[[1]] <- format(data[[1]], format = "%Y-%m-%d")
-    } else {
-      data[[1]] <- as.character(data[[1]])
-    }
+    # dates are converted to numbers before being sent to the browser,
+    # see billboarder_prerender() and .bb_proxy()
     if (!"billboarder_Proxy" %in% class(bb)) {
       bb <- bb_x_axis(bb, type = "timeseries")
     }

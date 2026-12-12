@@ -3,6 +3,10 @@
   # and store the function so that option "bb.empty.text" is read when the chart is created
   if (is.null(getOption("bb.empty")))
     options("bb.empty" = bb_empty)
+  # dates in Shiny inputs (zoom, click, ...) are converted back to Date / POSIXct
+  if (requireNamespace("shiny", quietly = TRUE)) {
+    shiny::registerInputHandler("billboarder.time", billboarder_time_handler, force = TRUE)
+  }
   invisible()
 }
 

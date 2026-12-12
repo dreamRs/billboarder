@@ -105,6 +105,7 @@ billboarder <- function(bb_opts = list(), data = NULL, width = NULL, height = NU
     package = "billboarder",
     elementId = elementId,
     dependencies = widget_dependencies(),
+    preRenderHook = billboarder_prerender,
     sizingPolicy = sizingPolicy(
       defaultWidth = "100%",
       defaultHeight = "100%",

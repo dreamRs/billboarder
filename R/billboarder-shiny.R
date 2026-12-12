@@ -32,6 +32,8 @@
 #'  \item \code{input$<outputId>_zoom}: domain of the x-axis after zoom
 #'   (with \code{bb_zoom(enabled = TRUE)}).
 #' }
+#' For time series, \code{x} values and the zoom domain are \code{Date} or \code{POSIXct}
+#' (in the time zone of the data), as the variable used for the x-axis.
 #'
 #' @name billboarder-shiny
 #' 
@@ -159,7 +161,7 @@ billboarderProxy <- function(shinyId, data = NULL, session = shiny::getDefaultRe
     stop("This function must be used with a billboarderProxy object")
   proxy$session$sendCustomMessage(
     type = sprintf("update-billboard-%s", name),
-    message = list(id = proxy$id, data = list(...))
+    message = list(id = proxy$id, data = convert_dates(list(...), what = "POSIXt"))
   )
   proxy
 }
@@ -168,7 +170,7 @@ billboarderProxy <- function(shinyId, data = NULL, session = shiny::getDefaultRe
     stop("This function must be used with a billboarderProxy object")
   proxy$session$sendCustomMessage(
     type = sprintf("update-billboard-%s", name),
-    message = list(id = proxy$id, data = l)
+    message = list(id = proxy$id, data = convert_dates(l, what = "POSIXt"))
   )
   proxy
 }
