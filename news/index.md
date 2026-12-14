@@ -1,6 +1,8 @@
 # Changelog
 
-## billboarder 0.5.3
+## billboarder 0.6.0
+
+CRAN release: 2026-12-13
 
 #### Breaking changes
 
