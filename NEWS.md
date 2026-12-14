@@ -1,4 +1,4 @@
-billboarder 0.5.3
+billboarder 0.6.0
 ==================
 
 ### Breaking changes
