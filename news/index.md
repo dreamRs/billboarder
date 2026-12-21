@@ -1,5 +1,12 @@
 # Changelog
 
+## billboarder 0.6.0.9000
+
+- Fix
+  [`bb_regions()`](https://dreamrs.github.io/billboarder/reference/bb_regions.md)
+  with a proxy: regions were not updated (the message was not received
+  in JavaScript).
+
 ## billboarder 0.6.0
 
 CRAN release: 2026-12-13

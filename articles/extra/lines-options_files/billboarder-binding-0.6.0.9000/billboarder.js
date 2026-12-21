@@ -431,7 +431,7 @@ if (HTMLWidgets.shinyMode) {
     });
   });
 
-  Shiny.addCustomMessageHandler("update-billboard-region", function(message) {
+  Shiny.addCustomMessageHandler("update-billboard-regions", function(message) {
     withChart(message, function(chart, data) {
       chart.regions(data);
     });
