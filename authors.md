@@ -17,16 +17,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/dreamRs/billboarder/blob/v0.6.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/dreamRs/billboarder/blob/master/DESCRIPTION)
 
 Perrier V, Meyer F (2026). *billboarder: Create Interactive Chart with
-the JavaScript 'Billboard' Library*. R package version 0.6.0,
+the JavaScript 'Billboard' Library*. R package version 0.6.0.9000,
 <https://github.com/dreamRs/billboarder>.
 
     @Manual{,
       title = {billboarder: Create Interactive Chart with the JavaScript 'Billboard' Library},
       author = {Victor Perrier and Fanny Meyer},
       year = {2026},
-      note = {R package version 0.6.0},
+      note = {R package version 0.6.0.9000},
       url = {https://github.com/dreamRs/billboarder},
     }
