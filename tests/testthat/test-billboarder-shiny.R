@@ -395,3 +395,26 @@ test_that("bb_proxy_transform returns the proxy", {
   expect_warning(res <- bb_proxy_transform(proxy, type = "line"), "deprecated")
   expect_identical(res, proxy)
 })
+
+
+test_that("bb_regions works with proxy", {
+
+  session <- as.environment(list(
+    ns = identity,
+    sendCustomMessage = function(type, message) {
+      session$lastCustomMessage <- list(type = type, message = message)
+    }
+  ))
+  proxy <- billboarderProxy("mybb", session = session)
+
+  bb_regions(proxy, list(start = 1, end = 3, class = "foo"))
+  expect_identical(session$lastCustomMessage$type, "update-billboard-regions")
+  expect_identical(
+    session$lastCustomMessage$message,
+    list(id = "mybb", data = list(list(start = 1, end = 3, class = "foo")))
+  )
+
+  # handler with the same name exists in JavaScript
+  js <- readLines(system.file("htmlwidgets/billboarder.js", package = "billboarder"))
+  expect_true(any(grepl('"update-billboard-regions"', js, fixed = TRUE)))
+})

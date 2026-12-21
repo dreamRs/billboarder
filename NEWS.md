@@ -1,3 +1,10 @@
+billboarder 0.6.0.9000
+==================
+
+* Fix `bb_regions()` with a proxy: regions were not updated (the message was not received in JavaScript).
+
+
+
 billboarder 0.6.0
 ==================
 
