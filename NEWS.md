@@ -1,6 +1,8 @@
 billboarder 0.6.0.9000
 ==================
 
+* New function `bb_proxy_config()` to update options of a chart in Shiny (e.g. axis range, ticks format, data labels).
+* New function `bb_proxy_zoom()` to zoom on a chart in Shiny (or reset zoom), works with zoom enabled or a subchart.
 * Fix `bb_regions()` with a proxy: regions were not updated (the message was not received in JavaScript).
 
 

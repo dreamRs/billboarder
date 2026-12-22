@@ -775,3 +775,162 @@ bb_proxy_flow <- function(proxy, ...) {
 }
 
 
+
+#' Update chart options with proxy
+#'
+#' Change any option of a chart already rendered in Shiny, with the
+#' \code{config()} method of billboard.js.
+#'
+#' @param proxy A \code{billboardProxy} \code{htmlwidget} object.
+#' @param ... Named options to update. Names are option paths, either
+#'  written with dots (\code{"axis.y.max" = 100}) or as nested lists
+#'  (\code{axis = list(y = list(max = 100))}), see
+#'  \url{https://naver.github.io/billboard.js/release/latest/doc/Options.html}.
+#'  Values can be JavaScript functions created with \code{\link[htmlwidgets]{JS}},
+#'  \code{Date} or \code{POSIXct}.
+#' @param redraw Redraw the chart after updating the options.
+#'
+#' @return A \code{billboardProxy} \code{htmlwidget} object.
+#'
+#' @note Not all options can be changed after the chart is created. Applied when the
+#'  chart is redrawn: axis range (\code{axis.y.min}, \code{axis.y.max}, ...), axis labels,
+#'  ticks (format, rotation, ...), data labels, colors, tooltip format.
+#'  Not applied: options that add or remove elements, e.g. \code{grid.y.show},
+#'  \code{point.show}, \code{legend.show}, \code{title.text}, \code{axis.y.show}
+#'  or the chart type. For these, use the other proxy functions (e.g. \code{\link{bb_proxy_legend}})
+#'  or render the chart again.
+#'  An option that doesn't exist is ignored, with a warning in the browser console.
+#'
+#' @export
+#'
+#' @examples
+#' if (interactive()) {
+#'   library(shiny)
+#'   library(billboarder)
+#'
+#'   ui <- fluidPage(
+#'     sliderInput("max", "Y-axis max", min = 10, max = 50, value = 50),
+#'     checkboxInput("labels", "Show data labels", value = FALSE),
+#'     billboarderOutput("chart")
+#'   )
+#'
+#'   server <- function(input, output, session) {
+#'     output$chart <- renderBillboarder({
+#'       billboarder() %>%
+#'         bb_linechart(data = data.frame(x = 1:10, y = cumsum(1:10) / 2))
+#'     })
+#'     observeEvent(input$max, {
+#'       billboarderProxy("chart") %>%
+#'         bb_proxy_config(
+#'           "axis.y.max" = input$max,
+#'           axis = list(y = list(tick = list(format = htmlwidgets::JS("d => d + ' units'"))))
+#'         )
+#'     })
+#'     observeEvent(input$labels, {
+#'       billboarderProxy("chart") %>%
+#'         bb_proxy_config(data = list(labels = input$labels))
+#'     }, ignoreInit = TRUE)
+#'   }
+#'
+#'   shinyApp(ui, server)
+#' }
+bb_proxy_config <- function(proxy, ..., redraw = TRUE) {
+  options <- list(...)
+  if (length(options) < 1)
+    stop("bb_proxy_config: at least one option must be provided.", call. = FALSE)
+  if (is.null(names(options)) || any(!nzchar(names(options))))
+    stop("bb_proxy_config: all arguments in '...' must be named.", call. = FALSE)
+  options <- convert_dates(options)
+  .bb_proxy2(proxy, "config", list(
+    options = options,
+    evals = js_paths(options),
+    redraw = isTRUE(redraw)
+  ))
+}
+
+# Paths of JavaScript functions (JS()) in a list, evaluated in the browser
+js_paths <- function(x, path = character(0)) {
+  if (inherits(x, "JS_EVAL"))
+    return(list(as.list(path)))
+  if (!is.list(x))
+    return(list())
+  nms <- names(x)
+  if (is.null(nms))
+    nms <- rep("", length(x))
+  res <- list()
+  for (i in seq_along(x)) {
+    key <- if (nzchar(nms[i])) nms[i] else as.character(i - 1)
+    res <- c(res, js_paths(x[[i]], c(path, key)))
+  }
+  res
+}
+
+
+#' Zoom on a chart with proxy
+#'
+#' @param proxy A \code{billboardProxy} \code{htmlwidget} object.
+#' @param domain A vector of length 2 with the range of the x-axis to display:
+#'  \code{Date} or \code{POSIXct} for time series, numbers, or categories names
+#'  (or index) for a category axis. Use \code{NULL} to reset the zoom.
+#'
+#' @return A \code{billboardProxy} \code{htmlwidget} object.
+#'
+#' @note The chart must have zoom enabled (\code{bb_zoom(enabled = TRUE)}) or
+#'  a subchart (\code{bb_subchart(show = TRUE)}), in this case the selection
+#'  of the subchart is moved. A domain outside the range of the data is ignored.
+#'
+#' @export
+#'
+#' @examples
+#' if (interactive()) {
+#'   library(shiny)
+#'   library(billboarder)
+#'
+#'   dat <- data.frame(
+#'     date = seq(as.Date("2024-01-01"), by = "day", length.out = 365),
+#'     value = cumsum(rnorm(365))
+#'   )
+#'
+#'   ui <- fluidPage(
+#'     radioButtons(
+#'       inputId = "period",
+#'       label = "Period",
+#'       choices = c("Year", "Q1", "Q2", "Q3", "Q4"),
+#'       inline = TRUE
+#'     ),
+#'     billboarderOutput("chart")
+#'   )
+#'
+#'   server <- function(input, output, session) {
+#'     output$chart <- renderBillboarder({
+#'       billboarder() %>%
+#'         bb_linechart(data = dat) %>%
+#'         bb_subchart(show = TRUE)
+#'     })
+#'     observeEvent(input$period, {
+#'       start <- switch(
+#'         input$period,
+#'         Q1 = "2024-01-01", Q2 = "2024-04-01",
+#'         Q3 = "2024-07-01", Q4 = "2024-10-01"
+#'       )
+#'       domain <- if (!is.null(start)) as.Date(start) + c(0, 90)
+#'       billboarderProxy("chart") %>%
+#'         bb_proxy_zoom(domain)
+#'     }, ignoreInit = TRUE)
+#'   }
+#'
+#'   shinyApp(ui, server)
+#' }
+bb_proxy_zoom <- function(proxy, domain = NULL) {
+  if (!is.null(domain)) {
+    if (length(domain) != 2)
+      stop("bb_proxy_zoom: 'domain' must be of length 2 (or NULL to reset zoom).", call. = FALSE)
+    if (inherits(domain, c("Date", "POSIXt"))) {
+      domain <- clock_ms(domain)
+    } else if (!is.numeric(domain) && !is.character(domain)) {
+      stop("bb_proxy_zoom: 'domain' must be numeric, character, Date or POSIXct.", call. = FALSE)
+    }
+    domain <- as.list(domain)
+  }
+  .bb_proxy2(proxy, "zoom", list(domain = domain))
+}

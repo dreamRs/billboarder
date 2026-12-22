@@ -418,3 +418,78 @@ test_that("bb_regions works with proxy", {
   js <- readLines(system.file("htmlwidgets/billboarder.js", package = "billboarder"))
   expect_true(any(grepl('"update-billboard-regions"', js, fixed = TRUE)))
 })
+
+
+test_that("bb_proxy_config works", {
+
+  session <- as.environment(list(
+    ns = identity,
+    sendCustomMessage = function(type, message) {
+      session$lastCustomMessage <- list(type = type, message = message)
+    }
+  ))
+  proxy <- billboarderProxy("mybb", session = session)
+
+  bb_proxy_config(
+    proxy,
+    "axis.y.max" = 10,
+    axis = list(x = list(min = as.POSIXct("2024-06-01 06:00", tz = "Europe/Paris"))),
+    tooltip = list(format = list(value = htmlwidgets::JS("v => v + '%'"))),
+    redraw = FALSE
+  )
+  msg <- session$lastCustomMessage
+  expect_identical(msg$type, "update-billboard-config")
+  expect_identical(msg$message$data$options[["axis.y.max"]], 10)
+  expect_identical(
+    msg$message$data$options$axis$x$min,
+    clock_ms(as.POSIXct("2024-06-01 06:00", tz = "UTC"))
+  )
+  expect_identical(msg$message$data$evals, list(list("tooltip", "format", "value")))
+  expect_false(msg$message$data$redraw)
+
+  expect_error(bb_proxy_config(proxy))
+  expect_error(bb_proxy_config(proxy, 10))
+  expect_error(bb_proxy_config(billboarder(), "axis.y.max" = 10))
+
+  js <- readLines(system.file("htmlwidgets/billboarder.js", package = "billboarder"))
+  expect_true(any(grepl('"update-billboard-config"', js, fixed = TRUE)))
+})
+
+test_that("js_paths works", {
+  expect_identical(js_paths(list(a = 1, b = "x")), list())
+  expect_identical(
+    js_paths(list(a = htmlwidgets::JS("f"), b = list(list(c = htmlwidgets::JS("g"))))),
+    list(list("a"), list("b", "0", "c"))
+  )
+})
+
+test_that("bb_proxy_zoom works", {
+
+  session <- as.environment(list(
+    ns = identity,
+    sendCustomMessage = function(type, message) {
+      session$lastCustomMessage <- list(type = type, message = message)
+    }
+  ))
+  proxy <- billboarderProxy("mybb", session = session)
+
+  bb_proxy_zoom(proxy, as.Date(c("2024-01-01", "2024-01-31")))
+  msg <- session$lastCustomMessage
+  expect_identical(msg$type, "update-billboard-zoom")
+  expect_identical(msg$message$data$domain, as.list(clock_ms(as.Date(c("2024-01-01", "2024-01-31")))))
+
+  bb_proxy_zoom(proxy, c("Mar", "Jun"))
+  expect_identical(session$lastCustomMessage$message$data$domain, list("Mar", "Jun"))
+
+  bb_proxy_zoom(proxy, c(2, 5))
+  expect_identical(session$lastCustomMessage$message$data$domain, list(2, 5))
+
+  bb_proxy_zoom(proxy)
+  expect_null(session$lastCustomMessage$message$data$domain)
+
+  expect_error(bb_proxy_zoom(proxy, 1:3))
+  expect_error(bb_proxy_zoom(proxy, list(1, 2)))
+
+  js <- readLines(system.file("htmlwidgets/billboarder.js", package = "billboarder"))
+  expect_true(any(grepl('"update-billboard-zoom"', js, fixed = TRUE)))
+})
