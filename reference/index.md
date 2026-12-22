@@ -113,6 +113,9 @@
 - [`bb_proxy_axis_labels()`](https://dreamrs.github.io/billboarder/reference/bb_proxy_axis_labels.md)
   : Update axis labels with proxy
 
+- [`bb_proxy_config()`](https://dreamrs.github.io/billboarder/reference/bb_proxy_config.md)
+  : Update chart options with proxy
+
 - [`bb_proxy_data_colors()`](https://dreamrs.github.io/billboarder/reference/bb_proxy_data_colors.md)
   : Change colors with proxy
 
@@ -146,6 +149,9 @@
 
 - [`bb_proxy_xs()`](https://dreamrs.github.io/billboarder/reference/bb_proxy_xs.md)
   : Update x values with proxy
+
+- [`bb_proxy_zoom()`](https://dreamrs.github.io/billboarder/reference/bb_proxy_zoom.md)
+  : Zoom on a chart with proxy
 
 - [`bb_radar()`](https://dreamrs.github.io/billboarder/reference/bb_radar.md)
   : Radar property for a Billboard.js chart

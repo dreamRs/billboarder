@@ -48,6 +48,7 @@
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_piechart.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_point.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_proxy_axis_labels.html</loc></url>
+<url><loc>https://dreamrs.github.io/billboarder/reference/bb_proxy_config.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_proxy_data_colors.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_proxy_data_names.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_proxy_flow.html</loc></url>
@@ -59,6 +60,7 @@
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_proxy_tooltip.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_proxy_transform.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_proxy_xs.html</loc></url>
+<url><loc>https://dreamrs.github.io/billboarder/reference/bb_proxy_zoom.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_radar.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_radarchart.html</loc></url>
 <url><loc>https://dreamrs.github.io/billboarder/reference/bb_regions.html</loc></url>

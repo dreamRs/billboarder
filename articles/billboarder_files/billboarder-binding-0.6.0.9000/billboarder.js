@@ -505,6 +505,18 @@ if (HTMLWidgets.shinyMode) {
     });
   });
 
+  Shiny.addCustomMessageHandler("update-billboard-config", function(message) {
+    withChart(message, function(chart, data) {
+      configChart(chart, data.options || {}, data.evals, data.redraw);
+    });
+  });
+
+  Shiny.addCustomMessageHandler("update-billboard-zoom", function(message) {
+    withChart(message, function(chart, data) {
+      zoomChart(chart, data.domain);
+    });
+  });
+
   Shiny.addCustomMessageHandler("update-billboard-export", function(message) {
     withChart(message, function(chart, data) {
       if (typeof chart.export !== "function") {
@@ -547,4 +559,70 @@ function download(filename, dataImage) {
   document.body.appendChild(element);
   element.click();
   document.body.removeChild(element);
+}
+
+// Evaluate JavaScript functions (JS() in R) at the given paths of an object
+function evalPaths(obj, paths) {
+  (paths || []).forEach(function(path) {
+    let o = obj;
+    for (let i = 0; i < path.length - 1; i++) {
+      if (o === null || typeof o !== "object") return;
+      o = o[path[i]];
+    }
+    const key = path[path.length - 1];
+    if (o !== null && typeof o === "object" && typeof o[key] === "string") {
+      o[key] = (new Function("return (" + o[key] + ");"))();
+    }
+  });
+}
+
+// Update options with chart.config(), nested objects are split into option paths
+// until an existing option is found (e.g. {axis: {y: {max: 10}}} -> "axis.y.max")
+function configChart(chart, options, evals, redraw) {
+  evalPaths(options, evals);
+  const config = chart.internal && chart.internal.config;
+  const set = function(name, value) {
+    if (config && name.replace(/\./g, "_") in config) {
+      chart.config(name, value, false);
+    } else if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+      Object.keys(value).forEach(function(key) {
+        set(name + "." + key, value[key]);
+      });
+    } else {
+      console.warn("billboarder: unknown option '" + name + "' ignored.");
+    }
+  };
+  Object.keys(options).forEach(function(name) {
+    set(name, options[name]);
+  });
+  if (redraw) {
+    chart.flush();
+  }
+}
+
+// Zoom with chart.zoom(), or by moving the selection of the subchart
+// (chart.zoom() requires zoom to be enabled and doesn't update the subchart alone)
+function zoomChart(chart, domain) {
+  const internal = chart.internal;
+  const config = internal.config;
+  if (domain && config.axis_x_type === "category") {
+    const categories = chart.categories();
+    domain = domain.map(function(d) {
+      return typeof d === "string" ? categories.indexOf(d) : d;
+    });
+  }
+  if (config.subchart_show && internal.brush && internal.scale.subX && !internal.state.isCanvasMode) {
+    internal.brush.getSelection().call(
+      internal.brush.move,
+      domain ? domain.map(internal.scale.subX) : null
+    );
+  } else if (config.zoom_enabled) {
+    if (domain) {
+      chart.zoom(domain);
+    } else {
+      chart.unzoom();
+    }
+  } else {
+    console.warn("billboarder: bb_proxy_zoom() needs zoom or subchart to be enabled.");
+  }
 }
